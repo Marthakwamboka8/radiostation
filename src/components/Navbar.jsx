@@ -1,27 +1,114 @@
-import React from 'react'
+
+import React, { useEffect, useState } from "react"
+import { Link } from "react-router-dom";
+
 
 const Navbar = () => {
-  return (
-            <section class="row">
-            <div class="col-md-12" >
-                {/* <!-- a nav with navbar content  --> */}
-                <nav class="navbar navbar-expand-md bg-success">
-                    <a href="/" class="navbar-brand text-warning"> Bloom Basket <img src="images/flower.png" alt="" width={100} /></a>
-                    <button class="navbar-toggler" data-bs-target="#navbarcollapse" data-bs-toggle="collapse">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    {/* <!-- a division containing the links  --> */}
-                    <div class="collapse navbar-collapse" id="navbarcollapse">
-                        <div class="navbar-nav">
-                            <a href="/" class="nav-link" className='text-light'>Home</a>
-                            <a href="/addproduct" class="nav-link" className='text-light'>Addproduct</a>
-                            <a href="/signin" class="nav-link" className='text-light'>Signin</a>
-                            <a href="/signup" class="nav-link" className='text-light'>Signup</a>
-                        </div>
-                    </div>
-                </nav>
-            </div>
-        </section>
+    const [user, setUser] = useState(null);
+    useEffect(() => {
+        const loggeduser = JSON.parse(localStorage.getItem("user"));
+        setUser(loggeduser);
+    }, []);
+    const logout = () => {
+        localStorage.removeItem("user");
+        setUser(null);
+    }
+
+    return (
+
+<section className="row">
+  <div className="col-12">
+
+    <nav className="navbar navbar-expand-lg custom-navbar">
+
+      <div className="container">
+
+        <Link className="navbar-brand text-warning fw-bold fs-3" to="/">
+          📻 Rev. Dr. Isaiah Kinyanjui
+        </Link>
+
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          className="collapse navbar-collapse"
+          id="navbarCollapse"
+        >
+
+          <div className="navbar-nav mx-auto">
+
+            <Link className="nav-link" to="/">
+              Home
+            </Link>
+
+            <Link className="nav-link" to="/radio">
+              Live Radio
+            </Link>
+
+            <Link className="nav-link" to="/bible">
+              Bible
+            </Link>
+
+            <Link className="nav-link" to="/sermons">
+              Sermons
+            </Link>
+
+            <Link className="nav-link" to="/programs">
+              Programs
+            </Link>
+
+            <Link className="nav-link" to="/Prayerrequest">
+              Prayer
+            </Link>
+
+            <Link className="nav-link" to="/donate">
+              Donate
+            </Link>
+
+          </div>
+
+          <div className="d-flex align-items-center gap-2">
+
+            {user ? (
+              <>
+                <span className="text-light me-3">
+                  Welcome, {user.username}
+                </span>
+
+                <button
+                  className="btn btn-warning rounded-pill px-4"
+                  onClick={logout}
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/signin"
+                  className="btn btn-outline-warning rounded-pill"
+                >
+                  Sign In
+                </Link>
+              </>
+            )}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+  </div>
+</section>
 
 
 

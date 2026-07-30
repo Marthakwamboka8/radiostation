@@ -2,47 +2,65 @@
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.min.js';
-
-import Signup from './components/Signup';
+import Home from './components/Home';
 import Signin from './components/Signin';
-import Addproduct from './components/Addproduct';
-import Getproducts from './components/Getproducts';
-import Mpesapayment from './components/Mpesapayment';
-
-
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import AdminDashboard from "./components/AdminDashboard";
+import Donate from "./components/Donate";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import AdminDonation from "./components/AdminDonation";
+import Prayerrequest from './components/Prayerrequest';
+import AdminPrograms from "./components/AdminPrograms";
+import Programs from "./components/Programs";
+import AdminPrayerRequests from "./components/AdminPrayerRequests";
 function App() {
   return (
     <BrowserRouter>
       <div className="App">
         {/* navbar goes here  */}
         <Navbar />
-        <header className="App-header">
-
-        <h1 className='text-dark '>🪷Welcome to Bloom basket</h1>
-        </header>
 
         {/* nav link  */}
-        <nav className='bg-light'>
-          <Link to="/" className='btn btn-info m-1'>Getproduct </Link>
+        {/* <nav className='bg-light'>
+          <Link to="/" className='btn btn-info m-1'>Home </Link>
           <Link to="/Signup" className='btn btn-info m-1'> Signup </Link>
           <Link to="/Signin" className='btn btn-info m-1'>Signin </Link>
-          <Link to="/Addproduct" className='btn btn-info m-1'>Addproduct </Link>
+          
 
-        </nav>
+        </nav> */}
         {/* Routes  */}
         <Routes>
-          <Route path='/' element={<Getproducts />} />
-          <Route path='/Signup' element={<Signup />} />
+          <Route
+    path="/programs"
+    element={<Programs />}
+/>
+          <Route path='/' element={<Home />} />
+          <Route path='/Prayerrequest' element={<Prayerrequest/>}/>
           <Route path='/Signin' element={<Signin />} />
-          <Route path='/Addproduct' element={<Addproduct />} />
-          <Route path='/makepayment' element={<Mpesapayment />} />
+          <Route path='/donate' element={<Donate/>}/>
+          <Route
+    path="/admin/dashboard"
+    element={<AdminDashboard />}
+/>
+<Route
+    path="/admin/donation"
+    element={<AdminDonation />}
+/>
+
+<Route
+    path="/admin/prayers"
+    element={<AdminPrayerRequests />}
+/>
+
+<Route
+    path="/admin/programs"
+    element={<AdminPrograms />}
+/>
+
+
         </Routes>
       </div>
-      <footer class="bg-black pd-5 text-center">
-        <b class="text-white">Developed by Martha &copy;2026. All rights reserved</b>
-    </footer>
+  
     </BrowserRouter>
   );
 }

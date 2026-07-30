@@ -1,73 +1,134 @@
-import axios from "axios"
-import React, { useState } from 'react'
-import { Link, useNavigate } from "react-router-dom"
+import React, { useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const Signin = () => {
-    let navigate=useNavigate();
-    // declare the two states here 
-    const [email, setEmail] = useState("")
-    const [password, setPassword] = useState("")
+  const navigate = useNavigate();
 
-    // 3 states for hosting data 
-    const [loading, setLoading] = useState("")
-    const [success, setSuccess] = useState("")
-    const [error, setError] = useState("")
-    // function to handle submit 
-    const handlesubmit = async (e) => {
-        e.preventDefault()
-        setLoading("Please wait....")
-        // create empty digital envelope to store user inputs
-        const formdata=new FormData()
-        // append/add 
-        formdata.append("email",email)
-        formdata.append("password",password)
-        try {
-            const response=await axios.post("https://higgs.alwaysdata.net/api/signin",formdata)
-            setSuccess(response.data.message)
-            setLoading("")
-            // if login / signin is successful we save user to local storage 
-            // NB: redirect user to homepage (getproduct) 
-            if(response.data.user){
-                // login success
-                localStorage.setItem("user",JSON.stringify(response.data.user)) 
-                // redirect user to homepage 
-                navigate("/")
-            }
-            else{
-                // login failed 
-                setSuccess(response.data.message)
-            }
-        } 
-        catch (error) {
-        setError(error.message)
-        setLoading("")
-            
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setLoading(true);
+    setMessage("");
+    setError("");
+
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/api/admin/login",
+        {
+          username,
+          password,
         }
+      );
 
-        
+      localStorage.setItem(
+        "admin",
+        JSON.stringify(response.data.admin)
+      );
 
+      setMessage("Login successful!");
 
+      setTimeout(() => {
+        navigate("/admin/dashboard");
+      }, 1000);
+
+    } catch (err) {
+      console.error(err);
+
+      setError(
+        err.response?.data?.message ||
+          "Invalid username or password."
+      );
     }
-    return (
-        <div className="row mt-4 justify-content-center">
-            <div className="col-md-6 card shadow p-4">
-                <h1>Signin</h1>
-                {/* bind the variables   */}
-                <h2 className="text-warning">{loading}</h2>
-                <h2 className="text-success">{success}</h2>
-                <h2 className="text-danger">{error}</h2>
 
-                <form action="" onSubmit={handlesubmit}>
-                    <input type="email" className="form-control" placeholder="✉️Enter email" onChange={(e) => setEmail(e.target.value)} /><br />
-                    <input type="password" className="form-control" placeholder="🔒Enter password" onChange={(e) => setPassword(e.target.value)} /><br />
-                    <input type="submit" value="signin" className="btn btn-primary col-md-12" />
-                    <p>Do you have an account? <Link to="/Signup">Signup</Link></p>
-                </form>
+    setLoading(false);
+  };
 
-            </div>
+  return (
+    <section className="pr">
+      <div className="pr-container">
 
+        <div className="pr-header">
+          <h5 className="station-name">
+            📻 Rev. Isaiah Kinyanjui Ministries
+          </h5>
 
+          <h2>Administrator Login</h2>
+
+          <p>
+            Sign in to manage prayer requests and ministry activities.
+          </p>
         </div>
-    )
-}
-export default Signin
+
+        <form className="pr-form" onSubmit={handleSubmit}>
+
+          {loading && (
+            <div className="alert alert-warning">
+              Signing in...
+            </div>
+          )}
+
+          {message && (
+            <div className="alert alert-success">
+              {message}
+            </div>
+          )}
+
+          {error && (
+            <div className="alert alert-danger">
+              {error}
+            </div>
+          )}
+
+          <div>
+            <label>Username</label>
+
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Enter username"
+              value={username}
+              onChange={(e) =>
+                setUsername(e.target.value)
+              }
+              required
+            />
+          </div>
+
+          <div className="mt-3">
+            <label>Password</label>
+
+            <input
+              type="password"
+              className="form-control"
+              placeholder="Enter password"
+              value={password}
+              onChange={(e) =>
+                setPassword(e.target.value)
+              }
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="btn btn-warning w-100 mt-4"
+          >
+            Login
+          </button>
+
+        </form>
+
+      </div>
+    </section>
+  );
+};
+
+export default Signin;
