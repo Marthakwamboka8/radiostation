@@ -16,7 +16,7 @@ const AdminDonation = () => {
 
         try {
 
-            const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/donations`);
+            const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/donat`);
                 
 
             setDonations(response.data);
