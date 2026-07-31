@@ -23,7 +23,7 @@ const Prayerrequest = () => {
 
   try {
     await axios.post(
-    "http://localhost:5000/api/prayer-requests",
+    "${process.env.REACT_APP_API_URL}/api/prayer-requests",
     formData
 );
 

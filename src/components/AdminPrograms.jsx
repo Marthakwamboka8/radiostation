@@ -28,7 +28,7 @@ const AdminPrograms = () => {
 
         try {
 
-            const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/prayer-requests`);
+            const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/programs`);
 
             setPrograms(response.data);
 
@@ -62,7 +62,7 @@ const AdminPrograms = () => {
             if (editingId) {
 
                 await axios.put(
-                    `http://localhost:5000/api/programs/${editingId}`,
+                    `${process.env.REACT_APP_API_URL}/api/programs/${editingId}`,
                     formData
                 );
 
@@ -71,9 +71,9 @@ const AdminPrograms = () => {
             } else {
 
                 await axios.post(
-                    "http://localhost:5000/api/programs",
-                    formData
-                );
+  `${process.env.REACT_APP_API_URL}/api/programs`,
+  formData
+);
 
                 alert("Program added successfully.");
 
@@ -132,7 +132,7 @@ const AdminPrograms = () => {
         try {
 
             await axios.delete(
-                `http://localhost:5000/api/programs/${id}`
+                `${process.env.REACT_APP_API_URL}/api/programs/${id}`
             );
 
             fetchPrograms();

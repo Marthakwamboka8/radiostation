@@ -26,7 +26,7 @@ const Signup = () => {
         formdata.append("password", password)
         formdata.append("phone", phone)
         try {
-            const response = await axios.post("https://higgs.alwaysdata.net/api/signup", formdata)
+            const response = await axios.post("${process.env.REACT_APP_API_URL}/api/signup", formdata)
             setSuccess(response.data.message)
             setLoading("")
         }

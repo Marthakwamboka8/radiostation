@@ -41,7 +41,7 @@ const AdminPrayerRequests = () => {
         try {
 
             await axios.put(
-                `http://localhost:5000/api/prayer-requests/${id}`
+                `${process.env.REACT_APP_API_URL}/api/prayer-requests/${id}`
             );
 
             fetchPrayerRequests();
@@ -67,7 +67,7 @@ const AdminPrayerRequests = () => {
         try {
 
             await axios.delete(
-                `http://localhost:5000/api/prayer-requests/${id}`
+                `${process.env.REACT_APP_API_URL}/api/prayer-requests/${id}`
             );
 
             fetchPrayerRequests();

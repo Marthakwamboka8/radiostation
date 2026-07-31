@@ -37,9 +37,9 @@ const Donation = () => {
         try {
 
             await axios.post(
-                "http://localhost:5000/api/donations",
-                formData
-            );
+  `${process.env.REACT_APP_API_URL}/api/donate`,
+  formData
+);
 
             alert("❤️ Thank you for supporting Rev. Isaiah Kinyanjui Ministries. May God richly bless you!");
 

@@ -14,7 +14,7 @@ const Programs = () => {
 
         try {
 
-            const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/prayer-requests`);
+            const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/programs`);
 
             setPrograms(response.data);
 

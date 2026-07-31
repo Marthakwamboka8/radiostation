@@ -35,7 +35,7 @@ const AdminDonation = () => {
         try {
 
             await axios.put(
-                `http://localhost:5000/api/donations/${id}`
+                `${process.env.REACT_APP_API_URL}/api/donations/${id}`
             );
 
             fetchDonations();
@@ -56,7 +56,7 @@ const AdminDonation = () => {
         try {
 
             await axios.delete(
-                `http://localhost:5000/api/donations/${id}`
+                `${process.env.REACT_APP_API_URL}/api/donations/${id}`
             );
 
             fetchDonations();
