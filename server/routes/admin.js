@@ -28,6 +28,7 @@ router.post("/login", (req, res) => {
       }
 
       const admin = results[0];
+      console.log(results);``
 
       const validPassword = await bcrypt.compare(
         password,
