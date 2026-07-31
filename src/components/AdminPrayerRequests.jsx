@@ -16,9 +16,7 @@ const AdminPrayerRequests = () => {
 
         try {
 
-            const response = await axios.get(
-                "http://localhost:5000/api/prayer-requests"
-            );
+            const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/prayer-requests`);
             console.log(response.data);
 
             if (Array.isArray(response.data)) {

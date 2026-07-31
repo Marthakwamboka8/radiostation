@@ -28,9 +28,7 @@ const AdminPrograms = () => {
 
         try {
 
-            const response = await axios.get(
-                "http://localhost:5000/api/programs"
-            );
+            const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/prayer-requests`);
 
             setPrograms(response.data);
 
