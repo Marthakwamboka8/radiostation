@@ -21,12 +21,13 @@ const Signin = () => {
 
     try {
       const response = await axios.post(
-        '${process.env.REACT_APP_API_URL}/api/admin/login',
-        {
-          username,
-          password,
-        }
-      );
+  `${process.env.REACT_APP_API_URL}/api/admin/login`,
+  {
+    username,
+    password,
+  }
+);
+     
 
       localStorage.setItem(
         "admin",
