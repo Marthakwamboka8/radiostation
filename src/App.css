@@ -450,4 +450,372 @@
     transform:translateY(-2px);
     box-shadow:0 10px 20px rgba(212,175,55,.35);
 }
+/* ===========================
+   ADMIN DASHBOARD
+=========================== */
+
+.admin-dashboard{
+    min-height:100vh;
+}
+
+/* ===========================
+   GLASS CARD
+=========================== */
+
+.glass-card{
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:24px;
+    box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.admin-hero{
+    color:white;
+    padding:45px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:30px;
+}
+
+.admin-hero h1{
+    font-size:2.7rem;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.admin-hero p{
+    color:#f5f5f5;
+}
+
+.hero-icon{
+    font-size:4rem;
+    color:#ffc107;
+    margin-bottom:10px;
+}
+
+/* ===========================
+   STATISTICS
+=========================== */
+
+.stats-card{
+    padding:30px 20px;
+    text-align:center;
+    color:white;
+    transition:.35s;
+}
+
+.stats-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 18px 40px rgba(255,193,7,.30);
+
+}
+
+.stats-icon{
+
+    font-size:2.5rem;
+
+    color:#ffc107;
+
+    margin-bottom:20px;
+
+}
+
+.stats-card h2{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+.stats-card p{
+
+    margin-top:8px;
+
+    color:#e9e9e9;
+
+}
+
+/* ===========================
+   SECTION TITLE
+=========================== */
+
+.admin-dashboard h2{
+
+    font-weight:700;
+
+}
+
+/* ===========================
+   QUICK ACTION CARDS
+=========================== */
+
+.dashboard-card{
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    color:white;
+
+    height:100%;
+
+    transition:.35s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 20px 45px rgba(255,193,7,.25);
+
+}
+
+.dashboard-icon{
+
+    font-size:3rem;
+
+    color:#ffc107;
+
+    margin-bottom:20px;
+
+}
+
+.dashboard-card h4{
+
+    margin-bottom:15px;
+
+    font-weight:700;
+
+}
+
+.dashboard-card p{
+
+    color:#efefef;
+
+    min-height:65px;
+
+    font-size:.95rem;
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.dashboard-card .btn{
+
+    border-radius:40px;
+
+    padding:8px 24px;
+
+    font-size:.9rem;
+
+    transition:.3s;
+
+}
+
+.dashboard-card .btn:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ===========================
+   SCRIPTURE
+=========================== */
+
+.glass-card h4{
+
+    font-weight:700;
+
+}
+
+.glass-card p{
+
+    line-height:1.8;
+
+}
+
+/* ===========================
+   ACTIVITY
+=========================== */
+
+.activity-list{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+
+}
+
+.activity-list li{
+
+    color:white;
+
+    padding:12px 0;
+
+    border-bottom:1px solid rgba(255,255,255,.12);
+
+}
+
+.activity-list li:last-child{
+
+    border-bottom:none;
+
+}
+
+/* ===========================
+   BADGES
+=========================== */
+
+.badge{
+
+    font-size:.85rem;
+
+    letter-spacing:.5px;
+
+}
+
+/* ===========================
+   LINKS
+=========================== */
+
+a{
+
+    text-decoration:none;
+
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+.glass-card{
+
+    animation:fadeIn .8s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:992px){
+
+.admin-hero{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.hero-icon{
+
+font-size:3rem;
+
+}
+
+.admin-hero h1{
+
+font-size:2.2rem;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.admin-hero{
+
+padding:30px;
+
+}
+
+.stats-card{
+
+padding:25px;
+
+}
+
+.dashboard-card{
+
+padding:25px;
+
+}
+
+.admin-hero h1{
+
+font-size:1.9rem;
+
+}
+
+.dashboard-icon{
+
+font-size:2.4rem;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.admin-hero{
+
+padding:22px;
+
+}
+
+.admin-hero h1{
+
+font-size:1.6rem;
+
+}
+
+.dashboard-card{
+
+padding:20px;
+
+}
+
+.stats-card h2{
+
+font-size:1.6rem;
+
+}
+
+}
 

@@ -1,111 +1,293 @@
 import React from "react";
-import AdminNavbar from "./AdminNavbar";
 import { Link } from "react-router-dom";
+import AdminNavbar from "./AdminNavbar";
+import {
+  FaPrayingHands,
+  FaDonate,
+  FaCalendarAlt,
+  FaBookOpen,
+  FaChurch,
+  FaBell,
+  FaArrowRight,
+} from "react-icons/fa";
 
 const AdminDashboard = () => {
+  const today = new Date().toDateString();
+
   return (
     <>
-        <AdminNavbar />
-        
-        <div className="container mt-5">
+      <AdminNavbar />
 
-            <h2 className="mb-5 text-center">
-                Rev. Isaiah Kinyanjui Admin Panel
-            </h2>
+      <section
+        className="admin-dashboard"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(77, 50, 1, 0.77),rgb(26, 25, 25)),url('/images/cross.avif')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          minHeight: "100vh",
+          paddingTop: "40px",
+          paddingBottom: "60px",
+        }}
+      >
+        <div className="container">
 
-            <div className="row">
+          {/* HERO */}
 
-                <div className="col-md-6 mb-4">
+          <div className="admin-hero glass-card">
 
-                    <div className="card shadow p-4 text-center h-100">
+            <div>
 
-                        <h3>🙏 Prayer Requests</h3>
+              <span className="badge bg-warning text-dark mb-3">
+                ADMIN PANEL
+              </span>
 
-                        <p>
-                            View, mark as prayed and manage all prayer requests.
-                        </p>
-                        <Link
-    to="/admin/prayers"
-    className="btn btn-dark"
->
-                            Open Prayer Requests
-                        </Link>
+              <h1 className="fw-bold">
+                Rev. Dr. Isaiah Kinyanjui Ministries
+              </h1>
 
-                    </div>
-
-                </div>
-
-                <div className="col-md-6 mb-4">
-
-                    <div className="card shadow p-4 text-center h-100">
-
-                        <h3>📅 Programs</h3>
-
-                        <p>
-                            Add, edit and delete ministry programs.
-                        </p>
-
-                        <Link
-                            to="/admin/programs"
-                            className="btn btn-warning"
-                        >
-                            Open Programs
-                        </Link>
-
-                    </div>
-
-                </div>
-
-                <div className="col-md-6 mb-4">
-
-                    <div className="card shadow p-4 text-center h-100">
-
-                        <h3>❤️ Donations</h3>
-
-                        <p>
-                            View and manage ministry donations.
-                        </p>
-
-                        <Link
-                            to="/admin/donation"
-                            className="btn btn-danger"
-                        >
-                            Open Donations
-                        </Link>
-
-                    </div>
-
-                </div>
-
-                <div className="col-md-6 mb-4">
-
-                    <div className="card shadow p-4 text-center h-100">
-
-                        <h3>📖 Daily Devotions</h3>
-
-                        <p>
-                            Add and update daily devotion messages.
-                        </p>
-
-                        <Link
-                            to="/admin/devotions"
-                            className="btn btn-success"
-                        >
-                            Open Devotions
-                        </Link>
-
-                    </div>
-
-                </div>
+              <p className="lead mb-0">
+                Welcome back Administrator.
+                Manage every ministry activity from one place.
+              </p>
 
             </div>
 
+            <div className="text-end">
+
+              <FaChurch className="hero-icon"/>
+
+              <h6>{today}</h6>
+
+            </div>
+
+          </div>
+
+          {/* STATISTICS */}
+
+          <div className="row mt-5">
+
+            <div className="col-md-3 mb-4">
+
+              <div className="glass-card stats-card">
+
+                <FaPrayingHands className="stats-icon"/>
+
+                <h2>125</h2>
+
+                <p>Prayer Requests</p>
+
+              </div>
+
+            </div>
+
+            <div className="col-md-3 mb-4">
+
+              <div className="glass-card stats-card">
+
+                <FaDonate className="stats-icon"/>
+
+                <h2>KSh 84K</h2>
+
+                <p>Donations</p>
+
+              </div>
+
+            </div>
+
+            <div className="col-md-3 mb-4">
+
+              <div className="glass-card stats-card">
+
+                <FaCalendarAlt className="stats-icon"/>
+
+                <h2>18</h2>
+
+                <p>Programs</p>
+
+              </div>
+
+            </div>
+
+            <div className="col-md-3 mb-4">
+
+              <div className="glass-card stats-card">
+
+                <FaBookOpen className="stats-icon"/>
+
+                <h2>365</h2>
+
+                <p>Devotions</p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* QUICK ACTIONS */}
+
+          <h2 className="text-white text-center mb-4">
+            Quick Ministry Actions
+          </h2>
+
+          <div className="row">
+
+            <div className="col-md-6 col-lg-3 mb-4">
+
+              <div className="glass-card dashboard-card">
+
+                <FaPrayingHands className="dashboard-icon"/>
+
+                <h4>Prayer Requests</h4>
+
+                <p>
+                  View and manage all submitted prayer requests.
+                </p>
+
+                <Link
+                  to="/admin/prayers"
+                  className="btn btn-warning btn-sm rounded-pill px-4"
+                >
+                  Open <FaArrowRight />
+                </Link>
+
+              </div>
+
+            </div>
+
+            <div className="col-md-6 col-lg-3 mb-4">
+
+              <div className="glass-card dashboard-card">
+
+                <FaCalendarAlt className="dashboard-icon"/>
+
+                <h4>Programs</h4>
+
+                <p>
+                  Create, edit and remove ministry programs.
+                </p>
+
+                <Link
+                  to="/admin/programs"
+                  className="btn btn-warning btn-sm rounded-pill px-4"
+                >
+                  Open <FaArrowRight />
+                </Link>
+
+              </div>
+
+            </div>
+
+            <div className="col-md-6 col-lg-3 mb-4">
+
+              <div className="glass-card dashboard-card">
+
+                <FaDonate className="dashboard-icon"/>
+
+                <h4>Donations</h4>
+
+                <p>
+                  Monitor and verify all ministry donations.
+                </p>
+
+                <Link
+                  to="/admin/donation"
+                  className="btn btn-warning btn-sm rounded-pill px-4"
+                >
+                  Open <FaArrowRight />
+                </Link>
+
+              </div>
+
+            </div>
+
+            <div className="col-md-6 col-lg-3 mb-4">
+
+              <div className="glass-card dashboard-card">
+
+                <FaBookOpen className="dashboard-icon"/>
+
+                <h4>Devotions</h4>
+
+                <p>
+                  Publish today's devotional and reflections.
+                </p>
+
+                <Link
+                  to="/admin/devotions"
+                  className="btn btn-warning btn-sm rounded-pill px-4"
+                >
+                  Open <FaArrowRight />
+                </Link>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* BOTTOM */}
+
+          <div className="row mt-5">
+
+            <div className="col-lg-6 mb-4">
+
+              <div className="glass-card p-4 h-100">
+
+                <span className="badge bg-warning text-dark mb-3">
+                  TODAY'S SCRIPTURE
+                </span>
+
+                <h4 className="text-white">
+                  Proverbs 16:3
+                </h4>
+
+                <p className="text-white fst-italic mt-3">
+                  "Commit your work to the Lord,
+                  and your plans will be established."
+                </p>
+
+              </div>
+
+            </div>
+
+            <div className="col-lg-6 mb-4">
+
+              <div className="glass-card p-4 h-100">
+
+                <div className="d-flex align-items-center mb-3">
+
+                  <FaBell className="me-2 text-warning"/>
+
+                  <h4 className="text-white m-0">
+                    Recent Activity
+                  </h4>
+
+                </div>
+
+                <ul className="activity-list">
+
+                  <li>🙏 New prayer request received</li>
+
+                  <li>❤️ Donation verified</li>
+
+                  <li>📅 Program updated</li>
+
+                  <li>📖 Devotion published</li>
+
+                </ul>
+
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
-
+      </section>
     </>
-);
-
-
+  );
 };
 
 export default AdminDashboard;
