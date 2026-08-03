@@ -1,5 +1,8 @@
-import React from "react";
+
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import { Link } from "react-router-dom";
+import CountUp from "react-countup";
 import AdminNavbar from "./AdminNavbar";
 import {
   FaPrayingHands,
@@ -10,8 +13,49 @@ import {
   FaBell,
   FaArrowRight,
 } from "react-icons/fa";
-
 const AdminDashboard = () => {
+    
+const [donations, setDonations] = useState([]);
+const [prayers, setPrayers] = useState([]);
+const [programs, setPrograms] = useState([]);
+// const [devotions, setDevotions] = useState([]);
+useEffect(() => {
+  fetchDonations();
+  fetchPrayers();
+  fetchPrograms();
+//   fetchDevotions();
+}, []);
+
+const fetchDonations = async () => {
+  try {
+    const response = await axios.get(
+      `${process.env.REACT_APP_API_URL}/api/donations`
+    );
+
+    setDonations(response.data);
+
+  } catch (error) {
+    console.error(error);
+  }
+};
+const fetchPrayers = async () => {
+  const res = await axios.get(
+    `${process.env.REACT_APP_API_URL}/api/prayer-requests`
+  );
+  setPrayers(res.data);
+};
+const fetchPrograms = async () => {
+  const res = await axios.get(
+    `${process.env.REACT_APP_API_URL}/api/programs`
+  );
+  setPrograms(res.data);
+};
+// const fetchDevotions = async () => {
+//   const res = await axios.get(
+//     `${process.env.REACT_APP_API_URL}/api/devotions`
+//   );
+//   setPrograms(res.data);
+// };
   const today = new Date().toDateString();
 
   return (
@@ -73,7 +117,7 @@ const AdminDashboard = () => {
 
                 <FaPrayingHands className="stats-icon"/>
 
-                <h2>125</h2>
+               <h2><CountUp end={prayers.length} duration={2} /></h2>
 
                 <p>Prayer Requests</p>
 
@@ -87,7 +131,12 @@ const AdminDashboard = () => {
 
                 <FaDonate className="stats-icon"/>
 
-                <h2>KSh 84K</h2>
+                <h2>
+    <CountUp
+        end={donations.length}
+        duration={2}
+    />
+</h2>
 
                 <p>Donations</p>
 
@@ -101,7 +150,7 @@ const AdminDashboard = () => {
 
                 <FaCalendarAlt className="stats-icon"/>
 
-                <h2>18</h2>
+                <h2><CountUp end={programs.length} duration={2} /></h2>
 
                 <p>Programs</p>
 
