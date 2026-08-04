@@ -1,4 +1,6 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
   FaFacebookF,
   FaInstagram,
@@ -6,9 +8,11 @@ import {
   FaPhoneAlt,
   FaEnvelope,
   FaMapMarkerAlt,
+  FaPray,
 } from "react-icons/fa";
 
 const Footer = () => {
+  const navigate = useNavigate();
   return (
     <footer className="bg-dark text-light pt-5 pb-3">
       <div className="container">
@@ -48,10 +52,14 @@ const Footer = () => {
               <FaMapMarkerAlt className="me-2 text-warning" />
               Nairobi, Kenya
             </p>
+            <button
+                      className="btn btn-warning w-50 p-4 shadow rounded-4"
+                      onClick={() => navigate("/Prayerrequest")}
+                    >
+                      <FaPray size={20} />
+                      <h6 className="mt-3">send your prayer request</h6>
+                    </button>
 
-            <button className="btn btn-warning mt-2" >
-              Send Prayer Request
-            </button>
           </div>
 
           {/* Stay Connected */}
