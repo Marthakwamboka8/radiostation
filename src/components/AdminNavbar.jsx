@@ -69,7 +69,7 @@ const AdminNavbar = () => {
                         <li className="nav-item">
                             <NavLink
                                 className="nav-link"
-                                to="/admin/donations"
+                                to="/admin/donation"
                             >
                                 Donations
                             </NavLink>
