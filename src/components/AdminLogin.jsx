@@ -6,7 +6,6 @@ const AdminLogin = () => {
     username: "",
     password: "",
   });
-
   const handleChange = (e) => {
     setLoginData({
       ...loginData,

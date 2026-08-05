@@ -2,6 +2,13 @@
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.min.js';
+import Bible from "./components/Bible";
+import BibleReader from "./components/BibleReader";
+
+import BibleBooks from "./components/BibleBooks";
+import ChapterList from "./components/ChapterList";
+import VerseList from "./components/VerseList";
+import SearchBible from "./components/SearchBible";
 import Home from './components/Home';
 import Signin from './components/Signin';
 import AdminDashboard from "./components/AdminDashboard";
@@ -56,6 +63,25 @@ function App() {
     path="/admin/programs"
     element={<AdminPrograms />}
 />
+<Route path="/bible" element={<Bible />} />
+<Route path="/bible/books" element={<BibleBooks />} />
+<Route
+  path="/bible/verses/:book/:chapter"
+  element={<BibleReader />}
+/>
+<Route path="/bible/chapters/:book" element={<ChapterList />} />
+{/* 
+<Route path="/bible" element={<Bible />} />
+<Route path="/bible/books" element={<BibleBooks />} />
+<Route path="/bible/chapters/:book" element={<ChapterList />} />
+<Route
+  path="/bible/verses/:book/:chapter"
+  element={<BibleReader />}
+/>
+<Route path="/bible/search" element={<SearchBible />} /> */}
+<Route path="/bible/search" element={<SearchBible />} />
+<Route path='/bible/verse'element={<VerseList/>}/>
+
 
 
         </Routes>
@@ -65,4 +91,4 @@ function App() {
   );
 }
 
-export default App;
+ export default App;
