@@ -1,4 +1,44 @@
+import { useState } from "react";
+import SearchBar from "./SearchBar";
+import SearchResults from "./SearchResults";
+import books from "../data/bible/Books";
+const handleSearch = async (query) => {
+  if (!query.trim()) {
+    setResults([]);
+    return;
+  }
+
+  const searchResults = [];
+
+  for (const book of books) {
+    try {
+      const data = await import(`../data/bible/${book}.json`);
+
+      data.default.chapters.forEach((chapter) => {
+        chapter.verses.forEach((verse) => {
+          if (
+            verse.text.toLowerCase().includes(query.toLowerCase())
+          ) {
+            searchResults.push({
+              book: data.default.book,
+              chapter: chapter.chapter,
+              verse: verse.verse,
+              text: verse.text,
+            });
+          }
+        });
+      });
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  // Show only the first 50 matches
+  setResults(searchResults.slice(0, 50));
+};
+
 const books = [
+  
   "Genesis",
   "Exodus",
   "Leviticus",

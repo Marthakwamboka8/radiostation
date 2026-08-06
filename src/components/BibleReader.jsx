@@ -50,7 +50,10 @@ if (!chapterData) {
         {book} Chapter {chapter}
       </h2>
 
-      <VerseList chapter={chapterData} />
+      <VerseList
+  chapter={chapterData}
+  bookName={book}
+/>
 
     </div>
   );

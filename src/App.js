@@ -13,7 +13,7 @@ import Home from './components/Home';
 import Signin from './components/Signin';
 import AdminDashboard from "./components/AdminDashboard";
 import Donate from "./components/Donate";
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from "react-router-dom";
 import Navbar from './components/Navbar';
 import AdminDonation from "./components/AdminDonation";
 import Prayerrequest from './components/Prayerrequest';
@@ -22,7 +22,7 @@ import Programs from "./components/Programs";
 import AdminPrayerRequests from "./components/AdminPrayerRequests";
 function App() {
   return (
-    <BrowserRouter>
+    
       <div className="App">
         {/* navbar goes here  */}
         <Navbar />
@@ -87,7 +87,7 @@ function App() {
         </Routes>
       </div>
   
-    </BrowserRouter>
+    
   );
 }
 
