@@ -24,7 +24,7 @@ const Navbar = () => {
       <div className="container">
 
         <Link className="navbar-brand text-warning fw-bold fs-3" to="/">
-          📻 Rev. Dr. Isaiah Kinyanjui
+          📻 Rev. Isaiah Kinyanjui
         </Link>
 
         <button

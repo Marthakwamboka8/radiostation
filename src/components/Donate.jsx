@@ -35,11 +35,12 @@ const Donation = () => {
         }
 
         try {
-
             await axios.post(
-  `${process.env.REACT_APP_API_URL}/api/donate`,
+  `${process.env.REACT_APP_API_URL}/api/donations`,
   formData
 );
+
+  
 
             alert("❤️ Thank you for supporting Rev. Isaiah Kinyanjui Ministries. May God richly bless you!");
 
@@ -53,13 +54,17 @@ const Donation = () => {
                 confirmed: false
             });
 
-        } catch (error) {
+        } 
+       catch (error) {
+    console.error("Donation Error:", error);
 
-            console.error(error);
+    if (error.response) {
+        console.log(error.response.data);
+        console.log(error.response.status);
+    }
 
-            alert("Failed to submit donation.");
-
-        }
+    alert("Failed to submit donation.");
+}
 
     };
 
@@ -69,7 +74,7 @@ const Donation = () => {
             className="donation-page"
             style={{
                 backgroundImage:
-                    "linear-gradient(rgba(216, 206, 206, 0.72), rgb(255, 255, 255)), url('/images/help.avif')",
+                "linear-gradient(rgba(216, 206, 206, 0.72), rgb(255, 255, 255)), url('/images/help.avif')",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundAttachment: "fixed"
