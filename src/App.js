@@ -4,7 +4,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.min.js';
 import Bible from "./components/Bible";
 import BibleReader from "./components/BibleReader";
-
+import Signup from './components/Signup';
 import BibleBooks from "./components/BibleBooks";
 import ChapterList from "./components/ChapterList";
 import VerseList from "./components/VerseList";
@@ -44,6 +44,7 @@ function App() {
           <Route path='/' element={<Home />} />
           <Route path='/Prayerrequest' element={<Prayerrequest/>}/>
           <Route path='/Signin' element={<Signin />} />
+          <Route path='/Signup' element={<Signup/>}/>
           <Route path='/donate' element={<Donate/>}/>
           <Route
     path="/admin/dashboard"
@@ -70,15 +71,6 @@ function App() {
   element={<BibleReader />}
 />
 <Route path="/bible/chapters/:book" element={<ChapterList />} />
-{/* 
-<Route path="/bible" element={<Bible />} />
-<Route path="/bible/books" element={<BibleBooks />} />
-<Route path="/bible/chapters/:book" element={<ChapterList />} />
-<Route
-  path="/bible/verses/:book/:chapter"
-  element={<BibleReader />}
-/>
-<Route path="/bible/search" element={<SearchBible />} /> */}
 <Route path="/bible/search" element={<SearchBible />} />
 <Route path='/bible/verse'element={<VerseList/>}/>
 
@@ -86,8 +78,7 @@ function App() {
 
         </Routes>
       </div>
-  
-    
+
   );
 }
 

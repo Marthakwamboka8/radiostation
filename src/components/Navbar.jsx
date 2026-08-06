@@ -91,6 +91,12 @@ const Navbar = () => {
             ) : (
               <>
                 <Link
+                  to="/signup"
+                  className="btn btn-outline-warning rounded-pill"
+                >
+                  Sign up
+                </Link>
+                <Link
                   to="/signin"
                   className="btn btn-outline-warning rounded-pill"
                 >

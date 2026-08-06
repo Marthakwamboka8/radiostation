@@ -1,105 +1,226 @@
-import axios from "axios"
-import React, { useState } from "react"
-import { Link } from "react-router-dom"
+import React, { useState } from "react";
+import axios from "axios";
+import { Link } from "react-router-dom";
 
 const Signup = () => {
-    // declare the states here 
-    const [username, setUsername] = useState("")
-    const [email, setEmail] = useState("")
-    const [password, setPassword] = useState("")
-    const [phone, setPhone] = useState("")
-    const [strength, setStrength] = useState("")
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
-    const [loading, setLoading] = useState("")
-    const [success, setSuccess] = useState("")
-    const [error, setError] = useState("")
-    // function to handle submit 
-    const handlesubmit = async (e) => {
-        e.preventDefault()
-        setLoading("please wait...")
+  const [strength, setStrength] = useState("");
 
-        // create empty digital envelope to store user inputs 
-        const formdata = new FormData()
-        // append/add 
-        formdata.append("username", username)
-        formdata.append("email", email)
-        formdata.append("password", password)
-        formdata.append("phone", phone)
-        try {
-            const response = await axios.post('${process.env.REACT_APP_API_URL}/api/signup', formdata)
-            setSuccess(response.data.message)
-            setLoading("")
-        }
-        catch (error) {
-            setError(error.message)
-            setLoading("")
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
 
-        }
-
+  const checkPasswordStrength = (password) => {
+    if (password.length < 6) {
+      setStrength("Weak");
+    } else if (
+      password.match(/[A-Z]/) &&
+      password.match(/[0-9]/) &&
+      password.match(/[!@#$%^&*]/)
+    ) {
+      setStrength("Strong");
+    } else {
+      setStrength("Medium");
     }
-    const checkPasswordStrength = (password) => {
-        if (password.length < 4) {
-            setStrength("weak");
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setError("");
+    setSuccess("");
+
+    if (!username || !email || !phone || !password || !confirmPassword) {
+      setError("Please fill in all fields.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await axios.post(
+        `${process.env.REACT_APP_API_URL}/api/signup`,
+        {
+          username,
+          email,
+          phone,
+          password,
         }
-        else if (
-            password.length < 8
-        ) {
-            setStrength("medium");
+      );
 
-        }
-        else {
-            setStrength("strong");
-        }
-    };
+      setSuccess(response.data.message);
 
+      setUsername("");
+      setEmail("");
+      setPhone("");
+      setPassword("");
+      setConfirmPassword("");
+      setStrength("");
 
-    return (
-        <div className="row  mt-1 justify-content-center body">
-            <div className='col-md-6 card shadow'>
-                <h1>Signup</h1>
-                {/* bind the states  */}
-                <h2 className="text-warning">{loading}</h2>
-                <h2 className="text-success">{success}</h2>
-                <h2 className="text-danger">{error}</h2>
-                <form action="" onSubmit={handlesubmit}>
-                    {/* <input type="password" className="form-control" placeholder="Enter password" onChange={(e) => setPassword(e.target.value)} /><br /> */}
-                    <input type="text" className="form-control" placeholder=" 👤Enter username" onChange={(e) => setUsername(e.target.value)} /><br />
-                    <input type="email" className="form-control" placeholder="✉️ Enter email" onChange={(e) => setEmail(e.target.value)} /><br />
-                    <input type="password" className="form-control" placeholder="🔒Enter password" onChange={(e) => {
-                        setPassword(e.target.value);
-                        checkPasswordStrength(e.target.value);
-                    }} /><br />
-                    {
-                        password && (
-                            <p
-                                style={{
-                                    color:
-                                        strength === "weak"
-                                            ? "red"
-                                            : strength === "medium"
-                                                ? "orange"
-                                                : "green"
-                                }
+    } catch (err) {
+      console.error(err);
 
-                                }
-                            >
-                                Password Strength:{strength}
+      setError(
+        err.response?.data?.message ||
+          "Unable to create account. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
-                            </p>
-                        )
-                    }
+  return (
+    <div
+      className="container-fluid d-flex justify-content-center align-items-center"
+      style={{
+        minHeight: "100vh",
+        backgroundImage:
+          "linear-gradient(rgba(48,34,0,0.82), rgba(24,18,5,0.92)), url('/images/bible.avif')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
+      <div
+        className="card shadow-lg p-4"
+        style={{
+          width: "100%",
+          maxWidth: "500px",
+          borderRadius: "20px",
+          backgroundColor: "rgba(255,255,255,0.96)",
+        }}
+      >
+        <h2
+          className="text-center mb-2"
+          style={{
+            color: "#8B5A00",
+            fontWeight: "bold",
+          }}
+        >
+          Create Your Account
+        </h2>
 
+        <p className="text-center text-muted mb-4">
+          Join Rev. Isaiah Kinyanjui Ministries
+        </p>
 
+        {loading && (
+          <div className="alert alert-warning">
+            Creating your account...
+          </div>
+        )}
 
-                    <input type="tel" className="form-control" placeholder="📞Enter phone" onChange={(e) => setPhone(e.target.value)
+        {success && (
+          <div className="alert alert-success">
+            {success}
+          </div>
+        )}
 
-                    } /><br />
-                    <input type="submit" value="signup" className="btn btn-primary col-md-12 " />
-                    <p>Already you have an account? <Link to="/signin">Signin</Link></p>
-                </form>
-            </div>
+        {error && (
+          <div className="alert alert-danger">
+            {error}
+          </div>
+        )}
 
-        </div>
-    )
-}
-export default Signup
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            className="form-control mb-3"
+            placeholder="👤 Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+
+          <input
+            type="email"
+            className="form-control mb-3"
+            placeholder="✉ Email Address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <input
+            type="tel"
+            className="form-control mb-3"
+            placeholder="📞 Phone Number"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+          />
+
+          <input
+            type="password"
+            className="form-control"
+            placeholder="🔒 Password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              checkPasswordStrength(e.target.value);
+            }}
+          />
+
+          {password && (
+            <small
+              style={{
+                color:
+                  strength === "Weak"
+                    ? "red"
+                    : strength === "Medium"
+                    ? "orange"
+                    : "green",
+              }}
+            >
+              Password Strength: {strength}
+            </small>
+          )}
+
+          <input
+            type="password"
+            className="form-control mt-3 mb-4"
+            placeholder="🔒 Confirm Password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+          />
+
+          <button
+            type="submit"
+            className="btn w-100"
+            disabled={loading}
+            style={{
+              backgroundColor: "#C69214",
+              color: "white",
+              fontWeight: "bold",
+              borderRadius: "30px",
+            }}
+          >
+            {loading ? "Creating Account..." : "Create Account"}
+          </button>
+
+          <div className="text-center mt-4">
+            Already have an account?{" "}
+            <Link
+              to="/signin"
+              style={{
+                color: "#8B5A00",
+                fontWeight: "bold",
+                textDecoration: "none",
+              }}
+            >
+              Sign In
+            </Link>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default Signup;
