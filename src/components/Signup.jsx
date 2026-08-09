@@ -69,11 +69,16 @@ const Signup = () => {
 
     } catch (err) {
       console.error(err);
-
       setError(
-        err.response?.data?.message ||
-          "Unable to create account. Please try again."
-      );
+  err.response?.data?.message ||
+  err.message ||
+  "Unable to create account. Please try again."
+);
+
+console.log("SIGNUP ERROR:", err);
+console.log("SERVER RESPONSE:", err.response?.data);
+console.log("STATUS:", err.response?.status);
+
     } finally {
       setLoading(false);
     }
