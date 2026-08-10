@@ -1,11 +1,18 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const AdminLogin = () => {
+  const navigate = useNavigate();
+
   const [loginData, setLoginData] = useState({
     username: "",
     password: "",
   });
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
   const handleChange = (e) => {
     setLoginData({
       ...loginData,
@@ -16,66 +23,144 @@ const AdminLogin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setLoading(true);
+    setError("");
+
     try {
       const response = await axios.post(
-  `${process.env.REACT_APP_API_URL}/api/login`,
-  formData
+  `${process.env.REACT_APP_API_URL}/api/admin/login`,
+  loginData
 );
+    
 
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("username", response.data.username);
+      // Save admin details
+      localStorage.setItem(
+        "admin",
+        JSON.stringify(response.data.admin)
+      );
 
-      alert("Login successful!");
+      // Save token if your backend sends one
+      if (response.data.token) {
+        localStorage.setItem(
+          "adminToken",
+          response.data.token
+        );
+      }
 
-      // We'll replace this with React Router navigation later
-      window.location.href = "/admin/dashboard";
+      alert("Admin login successful!");
+
+      navigate("/admin/dashboard");
+
     } catch (error) {
-      alert("Invalid username or password.");
-      console.error(error);
+      console.error("Admin login error:", error);
+
+      setError(
+        error.response?.data?.message ||
+        "Invalid admin username or password."
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <section className="pr">
-      <div className="pr-container">
+    <section
+      className="container-fluid d-flex justify-content-center align-items-center"
+      style={{
+        minHeight: "100vh",
+        backgroundImage:
+          "linear-gradient(rgba(48,34,0,0.82), rgba(24,18,5,0.92)), url('/images/bible.avif')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
+      <div
+        className="card shadow-lg p-4"
+        style={{
+          width: "100%",
+          maxWidth: "500px",
+          borderRadius: "20px",
+          backgroundColor: "rgba(255,255,255,0.96)",
+        }}
+      >
 
-        <div className="pr-header">
-          <h2>🔐 Admin Login</h2>
-          <p>Rev. Isaiah Kinyanjui Ministries</p>
+        <div className="text-center mb-4">
+          <h2
+            style={{
+              color: "#8B5A00",
+              fontWeight: "bold",
+            }}
+          >
+            🔐 Admin Login
+          </h2>
+
+          <p className="text-muted">
+            Rev. Isaiah Kinyanjui Ministries
+          </p>
+
+          <small className="text-muted">
+            Administrator access only
+          </small>
         </div>
 
-        <form onSubmit={handleSubmit} className="pr-form">
+        {error && (
+          <div className="alert alert-danger text-center">
+            {error}
+          </div>
+        )}
 
-          <div>
-            <label>Username</label>
+        <form onSubmit={handleSubmit}>
+
+          <div className="mb-3">
+            <label className="form-label">
+              Username
+            </label>
+
             <input
               type="text"
               name="username"
+              className="form-control"
+              placeholder="Enter admin username"
               value={loginData.username}
               onChange={handleChange}
-              placeholder="Enter username"
               required
             />
           </div>
 
-          <div>
-            <label>Password</label>
+          <div className="mb-4">
+            <label className="form-label">
+              Password
+            </label>
+
             <input
               type="password"
               name="password"
+              className="form-control"
+              placeholder="Enter admin password"
               value={loginData.password}
               onChange={handleChange}
-              placeholder="Enter password"
               required
             />
           </div>
 
-          <button type="submit">
-            Login
+          <button
+            type="submit"
+            className="btn w-100"
+            disabled={loading}
+            style={{
+              backgroundColor: "#C69214",
+              color: "white",
+              fontWeight: "bold",
+              borderRadius: "30px",
+              padding: "12px",
+            }}
+          >
+            {loading
+              ? "Signing in..."
+              : "🔐 Login as Administrator"}
           </button>
 
         </form>
-
       </div>
     </section>
   );

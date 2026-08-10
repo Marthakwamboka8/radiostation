@@ -7,6 +7,7 @@ const adminRoutes =require("./routes/admin");
 const programRoutes = require("./routes/program");
 const authRoutes = require("./routes/auth");
 const app = express();
+
 app.use(cors());
 app.use(express.json());
 app.use("/api/admin", adminRoutes);

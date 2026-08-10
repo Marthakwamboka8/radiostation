@@ -28,23 +28,24 @@ const UserSignin = () => {
 
     try {
       const response = await axios.post(
-        `${process.env.REACT_APP_API_URL}/api/auth/login`,
-        formData
-      );
+  `${process.env.REACT_APP_API_URL}/api/auth/login`,
+  formData
+);
 
-      // Save the logged-in user
+      // Save logged-in user
       localStorage.setItem(
-        "user",
-        JSON.stringify(response.data.user)
-      );
-
-      // Save token if your backend provides one
-      if (response.data.token) {
-        localStorage.setItem("token", response.data.token);
-      }
+  "user",
+  JSON.stringify(response.data.user)
+);
+navigate("/profile");
+      // Save token if backend provides one
+     if (response.data.token) {
+  localStorage.setItem("token", response.data.token);
+}
 
       alert("Login successful! ❤️");
 
+      // Send normal user to their profile
       navigate("/profile");
 
     } catch (error) {
@@ -60,88 +61,116 @@ const UserSignin = () => {
   };
 
   return (
-    <section className="container py-5">
+    <div
+      className="container-fluid d-flex justify-content-center align-items-center"
+      style={{
+        minHeight: "100vh",
+        backgroundImage:
+          "linear-gradient(rgba(48,34,0,0.82), rgba(24,18,5,0.92)), url('/images/bible.avif')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
+      <div
+        className="card shadow-lg p-4"
+        style={{
+          width: "100%",
+          maxWidth: "500px",
+          borderRadius: "20px",
+          backgroundColor: "rgba(255,255,255,0.96)",
+        }}
+      >
 
-      <div className="row justify-content-center">
+        <div className="text-center mb-4">
+          <h2
+            style={{
+              color: "#8B5A00",
+              fontWeight: "bold",
+            }}
+          >
+            📖 Welcome Back
+          </h2>
 
-        <div className="col-md-6">
+          <p className="text-muted">
+            Sign in to continue your Bible journey.
+          </p>
+        </div>
 
-          <div className="card shadow p-4">
+        {error && (
+          <div className="alert alert-danger text-center">
+            {error}
+          </div>
+        )}
 
-            <div className="pr-header text-center">
-              <h2>📖 Welcome Back</h2>
+        <form onSubmit={handleSubmit}>
 
-              <p>
-                Sign in to continue your Bible journey.
-              </p>
-            </div>
+          <div className="mb-3">
+            <label className="form-label">
+              Username
+            </label>
 
-            {error && (
-              <div className="alert alert-danger">
-                {error}
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="pr-form">
-
-              <div>
-                <label>Username</label>
-
-                <input
-                  type="text"
-                  name="username"
-                  className="form-control"
-                  placeholder="Enter username"
-                  value={formData.username}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              <div className="mt-3">
-
-                <label>Password</label>
-
-                <input
-                  type="password"
-                  name="password"
-                  className="form-control"
-                  placeholder="Enter password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  required
-                />
-
-              </div>
-
-              <button
-                type="submit"
-                className="btn btn-warning w-100 mt-4"
-                disabled={loading}
-              >
-                {loading ? "Signing in..." : "Sign In"}
-              </button>
-
-            </form>
-
-            <div className="text-center mt-3">
-
-              <p>
-                Don't have an account?{" "}
-                <Link to="/signup">
-                  Create one
-                </Link>
-              </p>
-
-            </div>
-
+            <input
+              type="text"
+              name="username"
+              className="form-control"
+              placeholder="Enter username"
+              value={formData.username}
+              onChange={handleChange}
+              required
+            />
           </div>
 
+          <div className="mb-4">
+            <label className="form-label">
+              Password
+            </label>
+
+            <input
+              type="password"
+              name="password"
+              className="form-control"
+              placeholder="Enter password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="btn w-100"
+            disabled={loading}
+            style={{
+              backgroundColor: "#C69214",
+              color: "white",
+              fontWeight: "bold",
+              borderRadius: "30px",
+              padding: "12px",
+            }}
+          >
+            {loading ? "Signing in..." : "Sign In"}
+          </button>
+
+        </form>
+
+        <div className="text-center mt-4">
+          <p>
+            Don't have an account?{" "}
+            <Link
+              to="/signup"
+              style={{
+                color: "#8B5A00",
+                fontWeight: "bold",
+                textDecoration: "none",
+              }}
+            >
+              Create one
+            </Link>
+          </p>
         </div>
 
       </div>
-
-    </section>
+    </div>
   );
 };
 

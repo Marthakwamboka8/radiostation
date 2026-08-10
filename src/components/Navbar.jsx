@@ -102,6 +102,12 @@ const Navbar = () => {
                 >
                   Sign In
                 </Link>
+                   <Link
+                  to="/adminlogin"
+                  className="btn btn-outline-warning rounded-pill"
+                >
+                 admin Sign In
+                </Link>
               </>
             )}
 

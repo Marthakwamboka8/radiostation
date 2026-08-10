@@ -1,85 +1,161 @@
-
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.min.js';
-import Bible from "./components/Bible";
-import BibleReader from "./components/BibleReader";
+
+import { Routes, Route } from "react-router-dom";
+
+// Main pages
+import Home from './components/Home';
+import Navbar from './components/Navbar';
+
+// User authentication
 import Signup from './components/Signup';
+import UserSignin from './components/UserSignin';
+
+// Bible
+import Bible from "./components/Bible";
 import BibleBooks from "./components/BibleBooks";
 import ChapterList from "./components/ChapterList";
+import BibleReader from "./components/BibleReader";
 import VerseList from "./components/VerseList";
 import SearchBible from "./components/SearchBible";
-import Home from './components/Home';
-import Signin from './components/Signin';
-import AdminDashboard from "./components/AdminDashboard";
+
+// Donations
 import Donate from "./components/Donate";
-import { Routes, Route } from "react-router-dom";
-import Navbar from './components/Navbar';
-import AdminDonation from "./components/AdminDonation";
-import Prayerrequest from './components/Prayerrequest';
-import AdminPrograms from "./components/AdminPrograms";
+
+// Prayer requests
+import Prayerrequest from "./components/Prayerrequest";
+
+// Programs
 import Programs from "./components/Programs";
+
+// Admin
+import AdminLogin from "./components/AdminLogin";
+import AdminDashboard from "./components/AdminDashboard";
+import AdminDonation from "./components/AdminDonation";
 import AdminPrayerRequests from "./components/AdminPrayerRequests";
+import AdminPrograms from "./components/AdminPrograms";
+
+
 function App() {
   return (
-    
-      <div className="App">
-        {/* navbar goes here  */}
-        <Navbar />
+    <div className="App">
 
-        {/* nav link  */}
-        {/* <nav className='bg-light'>
-          <Link to="/" className='btn btn-info m-1'>Home </Link>
-          <Link to="/Signup" className='btn btn-info m-1'> Signup </Link>
-          <Link to="/Signin" className='btn btn-info m-1'>Signin </Link>
-          
+      {/* Navbar */}
+      <Navbar />
 
-        </nav> */}
-        {/* Routes  */}
-        <Routes>
+      {/* Routes */}
+      <Routes>
+
+        {/* =========================
+            MAIN WEBSITE
+        ========================== */}
+
+        <Route
+          path="/"
+          element={<Home />}
+        />
+
+        <Route
+          path="/programs"
+          element={<Programs />}
+        />
+
+        <Route
+          path="/Prayerrequest"
+          element={<Prayerrequest />}
+        />
+
+        <Route
+          path="/donate"
+          element={<Donate />}
+        />
+
+
+        {/* =========================
+            USER ACCOUNT
+        ========================== */}
+
+        <Route
+          path="/signup"
+          element={<Signup />}
+        />
+
           <Route
-    path="/programs"
-    element={<Programs />}
-/>
-          <Route path='/' element={<Home />} />
-          <Route path='/Prayerrequest' element={<Prayerrequest/>}/>
-          <Route path='/Signin' element={<Signin />} />
-          <Route path='/Signup' element={<Signup/>}/>
-          <Route path='/donate' element={<Donate/>}/>
-          <Route
-    path="/admin/dashboard"
-    element={<AdminDashboard />}
-/>
-<Route
-    path="/admin/donation"
-    element={<AdminDonation />}
-/>
-
-<Route
-    path="/admin/prayers"
-    element={<AdminPrayerRequests />}
-/>
-
-<Route
-    path="/admin/programs"
-    element={<AdminPrograms />}
-/>
-<Route path="/bible" element={<Bible />} />
-<Route path="/bible/books" element={<BibleBooks />} />
-<Route
-  path="/bible/verses/:book/:chapter"
-  element={<BibleReader />}
-/>
-<Route path="/bible/chapters/:book" element={<ChapterList />} />
-<Route path="/bible/search" element={<SearchBible />} />
-<Route path='/bible/verse'element={<VerseList/>}/>
+    path="/signin"
+    element={<UserSignin />}
+  />
 
 
 
-        </Routes>
-      </div>
+        {/* =========================
+            BIBLE
+        ========================== */}
 
+        <Route
+          path="/bible"
+          element={<Bible />}
+        />
+
+        <Route
+          path="/bible/books"
+          element={<BibleBooks />}
+        />
+
+        <Route
+          path="/bible/chapters/:book"
+          element={<ChapterList />}
+        />
+
+        <Route
+          path="/bible/verses/:book/:chapter"
+          element={<BibleReader />}
+        />
+
+        <Route
+          path="/bible/search"
+          element={<SearchBible />}
+        />
+
+        <Route
+          path="/bible/verse"
+          element={<VerseList />}
+        />
+
+
+        {/* =========================
+            ADMIN
+        ========================== */}
+
+        <Route
+          path="/adminlogin"
+          element={<AdminLogin />}
+        />
+
+        <Route
+          path="/admin/dashboard"
+          element={<AdminDashboard />}
+        />
+
+        <Route
+          path="/admin/donation"
+          element={<AdminDonation />}
+        />
+
+        <Route
+          path="/admin/prayers"
+          element={<AdminPrayerRequests />}
+        />
+
+        <Route
+          path="/admin/programs"
+          element={<AdminPrograms />}
+        />
+
+      </Routes>
+
+    </div>
   );
 }
 
- export default App;
+export default App;
