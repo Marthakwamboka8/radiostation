@@ -6,6 +6,7 @@ const prayerRoutes = require("./routes/prayerrequest");
 const adminRoutes =require("./routes/admin");
 const programRoutes = require("./routes/program");
 const authRoutes = require("./routes/auth");
+const readingRoutes = require("./routes/reading");
 const app = express();
 
 app.use(cors());

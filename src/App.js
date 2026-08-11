@@ -3,7 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.min.js';
 
 import { Routes, Route } from "react-router-dom";
-
+import Profile from "./components/Profile";
 // Main pages
 import Home from './components/Home';
 import Navbar from './components/Navbar';
@@ -85,6 +85,10 @@ function App() {
     path="/signin"
     element={<UserSignin />}
   />
+  <Route
+  path="/profile"
+  element={<Profile />}
+/>
 
 
 

@@ -816,6 +816,647 @@ padding:20px;
 font-size:1.6rem;
 
 }
+/* =========================================
+   PROFESSIONAL USER PROFILE
+========================================= */
+
+.profile-page {
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      135deg,
+      #faf8f2 0%,
+      #f5f0e5 50%,
+      #eee5d2 100%
+    );
+
+  color: #33280f;
+}
+
+
+/* =========================================
+   PROFILE HERO
+========================================= */
+.profile-hero {
+  background:
+    linear-gradient(
+      135deg,
+      #2f2105 0%,
+      #5b4109 45%,
+      #8b5a00 100%
+    );
+
+  color: white;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+
+.profile-overlay {
+  padding: 55px 0;
+
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(255, 255, 255, 0.10),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(255, 255, 255, 0.06),
+      transparent 30%
+    );
+}
+
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+
+.profile-avatar {
+  width: 95px;
+  height: 95px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #e0b84d,
+      #c69214,
+      #8b5a00
+    );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 42px;
+
+  border: 4px solid rgba(255, 255, 255, 0.9);
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+.profile-info {
+  flex: 1;
+}
+
+
+.profile-label {
+  margin: 0 0 5px;
+
+  font-size: 12px;
+
+  letter-spacing: 2px;
+
+  color: #e0b84d;
+
+  font-weight: bold;
+}
+
+
+.profile-info h1 {
+  margin: 0;
+
+  font-size: 32px;
+
+  font-weight: 700;
+}
+
+
+.profile-email {
+  margin: 6px 0 0;
+
+  color: #ddd;
+}
+
+
+.profile-logout {
+  border: 1px solid #c69214;
+
+  background: transparent;
+
+  color: white;
+
+  padding: 10px 22px;
+
+  border-radius: 25px;
+
+  transition: 0.3s;
+}
+
+
+.profile-logout:hover {
+  background: #c69214;
+
+  color: white;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.profile-content {
+  padding-top: 45px;
+
+  padding-bottom: 70px;
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.profile-stat {
+  background: white;
+
+  border-radius: 16px;
+
+  padding: 25px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.07);
+
+  border: 1px solid #eee6d5;
+
+  height: 100%;
+
+  transition: 0.3s;
+}
+
+
+.profile-stat:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+
+.stat-icon {
+  width: 55px;
+
+  height: 55px;
+
+  min-width: 55px;
+
+  border-radius: 14px;
+
+  background: #f8edd0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 26px;
+}
+
+
+.profile-stat p {
+  margin: 0;
+
+  color: #777;
+
+  font-size: 14px;
+}
+
+
+.profile-stat h2 {
+  margin: 3px 0;
+
+  color: #8b5a00;
+
+  font-size: 23px;
+}
+
+
+.profile-stat small {
+  color: #999;
+}
+
+
+/* =========================================
+   PROFILE SECTIONS
+========================================= */
+
+.profile-section {
+  background: white;
+
+  border-radius: 18px;
+
+  padding: 30px;
+
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.06);
+
+  border: 1px solid #eee6d5;
+
+  margin-bottom: 25px;
+}
+
+
+.section-heading {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+
+.section-heading > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+}
+
+
+.section-heading > div > span {
+  width: 42px;
+
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: #f8edd0;
+
+  border-radius: 12px;
+
+  font-size: 20px;
+}
+
+
+.section-heading h3 {
+  margin: 0;
+
+  font-size: 21px;
+
+  color: #5b4109;
+}
+
+
+.section-heading p {
+  margin: 3px 0 0;
+
+  font-size: 13px;
+
+  color: #999;
+}
+
+
+.bookmark-count {
+  background: #c69214;
+
+  color: white;
+
+  min-width: 32px;
+
+  height: 32px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 13px;
+
+  font-weight: bold;
+}
+
+
+/* =========================================
+   BOOKMARKS
+========================================= */
+
+.bookmark-item {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 15px;
+
+  padding: 18px 0;
+
+  border-bottom: 1px solid #eee;
+}
+
+
+.bookmark-item:last-child {
+  border-bottom: none;
+}
+
+
+.bookmark-number {
+  width: 38px;
+
+  height: 38px;
+
+  min-width: 38px;
+
+  border-radius: 10px;
+
+  background: #8b5a00;
+
+  color: white;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-weight: bold;
+}
+
+
+.bookmark-content {
+  flex: 1;
+}
+
+
+.bookmark-content h5 {
+  margin: 0 0 5px;
+
+  color: #8b5a00;
+
+  font-size: 16px;
+}
+
+
+.bookmark-content p {
+  margin: 0;
+
+  color: #555;
+
+  line-height: 1.6;
+
+  font-size: 15px;
+}
+
+
+.remove-bookmark {
+  border: none;
+
+  background: transparent;
+
+  opacity: 0.6;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+
+.remove-bookmark:hover {
+  opacity: 1;
+
+  transform: scale(1.1);
+}
+
+
+/* =========================================
+   EMPTY BOOKMARKS
+========================================= */
+
+.empty-bookmarks {
+  text-align: center;
+
+  padding: 45px 20px;
+}
+
+
+.empty-icon {
+  font-size: 45px;
+
+  margin-bottom: 12px;
+}
+
+
+.empty-bookmarks h4 {
+  color: #5b4109;
+
+  margin-bottom: 8px;
+}
+
+
+.empty-bookmarks p {
+  color: #888;
+
+  margin-bottom: 20px;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.profile-primary-btn {
+  display: inline-block;
+
+  text-align: center;
+
+  text-decoration: none;
+
+  background: #c69214;
+
+  color: white;
+
+  padding: 11px 22px;
+
+  border-radius: 25px;
+
+  border: none;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+
+.profile-primary-btn:hover {
+  background: #8b5a00;
+
+  color: white;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   CONTINUE READING
+========================================= */
+
+.continue-reading {
+  text-align: center;
+}
+
+
+.section-icon {
+  width: 65px;
+
+  height: 65px;
+
+  margin: 0 auto 15px;
+
+  border-radius: 50%;
+
+  background: #f8edd0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 30px;
+}
+
+
+.continue-reading h3 {
+  color: #5b4109;
+
+  font-size: 21px;
+}
+
+
+.continue-reading p {
+  color: #888;
+
+  line-height: 1.6;
+
+  margin-bottom: 20px;
+}
+
+
+/* =========================================
+   ACCOUNT DETAILS
+========================================= */
+
+.account-details > div {
+  padding: 13px 0;
+
+  border-bottom: 1px solid #eee;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+
+.account-details > div:last-child {
+  border-bottom: none;
+}
+
+
+.account-details small {
+  color: #999;
+
+  font-size: 12px;
+}
+
+
+.account-details strong {
+  color: #4b3a12;
+
+  font-size: 14px;
+
+  word-break: break-word;
+}
+
+
+/* =========================================
+   LOADING
+========================================= */
+
+.profile-loading {
+  min-height: 70vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  color: #8b5a00;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .profile-overlay {
+    padding: 35px 20px;
+  }
+
+  .profile-header {
+    flex-wrap: wrap;
+
+    text-align: center;
+
+    justify-content: center;
+  }
+
+  .profile-info {
+    flex-basis: 100%;
+  }
+
+  .profile-info h1 {
+    font-size: 25px;
+  }
+
+  .profile-logout {
+    width: 100%;
+  }
+
+  .profile-content {
+    padding-top: 30px;
+  }
+
+  .profile-section {
+    padding: 22px;
+  }
+
+  .bookmark-item {
+    gap: 10px;
+  }
+
+}
 
 }
 
