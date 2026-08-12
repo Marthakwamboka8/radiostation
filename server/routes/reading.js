@@ -2,14 +2,14 @@ const express = require("express");
 const router = express.Router();
 const db = require("../config/db");
 
-// ==========================================
+// ======================================
 // RECORD BIBLE READING
-// ==========================================
+// ======================================
 
 router.post("/reading", (req, res) => {
-    const { userId } = req.body;
+    const { user_id } = req.body;
 
-    if (!userId) {
+    if (!user_id) {
         return res.status(400).json({
             message: "User ID is required."
         });
@@ -23,12 +23,11 @@ router.post("/reading", (req, res) => {
         FROM bible_reading
         WHERE user_id = ?
         AND reading_date = ?
-        LIMIT 1
     `;
 
     db.query(
         checkSql,
-        [userId, today],
+        [user_id, today],
         (err, results) => {
 
             if (err) {
@@ -41,9 +40,7 @@ router.post("/reading", (req, res) => {
 
             // Already recorded today
             if (results.length > 0) {
-                return res.json({
-                    message: "Bible reading already recorded for today."
-                });
+                return calculateStreak(user_id, res);
             }
 
             // Record today's reading
@@ -55,7 +52,7 @@ router.post("/reading", (req, res) => {
 
             db.query(
                 insertSql,
-                [userId, today],
+                [user_id, today],
                 (err) => {
 
                     if (err) {
@@ -65,17 +62,80 @@ router.post("/reading", (req, res) => {
                         );
 
                         return res.status(500).json({
-                            message: "Failed to record Bible reading."
+                            message: "Failed to record reading."
                         });
                     }
 
-                    res.status(201).json({
-                        message: "Bible reading recorded successfully!"
-                    });
+                    calculateStreak(user_id, res);
                 }
             );
         }
     );
 });
+
+
+// ======================================
+// CALCULATE READING STREAK
+// ======================================
+
+function calculateStreak(user_id, res) {
+
+    const sql = `
+        SELECT reading_date
+        FROM bible_reading
+        WHERE user_id = ?
+        ORDER BY reading_date DESC
+    `;
+
+    db.query(
+        sql,
+        [user_id],
+        (err, results) => {
+
+            if (err) {
+                console.error(
+                    "Streak calculation error:",
+                    err
+                );
+
+                return res.status(500).json({
+                    message: "Could not calculate streak."
+                });
+            }
+
+            if (results.length === 0) {
+                return res.json({
+                    streak: 0
+                });
+            }
+
+            let streak = 1;
+
+            for (let i = 0; i < results.length - 1; i++) {
+
+                const currentDate =
+                    new Date(results[i].reading_date);
+
+                const previousDate =
+                    new Date(results[i + 1].reading_date);
+
+                const difference =
+                    (currentDate - previousDate) /
+                    (1000 * 60 * 60 * 24);
+
+                if (difference === 1) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+
+            res.json({
+                message: "Bible reading recorded.",
+                streak: streak
+            });
+        }
+    );
+}
 
 module.exports = router;
