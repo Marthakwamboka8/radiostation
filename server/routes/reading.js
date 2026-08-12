@@ -137,5 +137,61 @@ function calculateStreak(user_id, res) {
         }
     );
 }
+// ======================================
+// GET USER READING STREAK
+// ======================================
+
+router.get("/reading/streak/:user_id", (req, res) => {
+    const { user_id } = req.params;
+
+    const sql = `
+        SELECT reading_date
+        FROM bible_reading
+        WHERE user_id = ?
+        ORDER BY reading_date DESC
+    `;
+
+    db.query(sql, [user_id], (err, results) => {
+
+        if (err) {
+            console.error("Streak fetch error:", err);
+
+            return res.status(500).json({
+                message: "Could not fetch reading streak."
+            });
+        }
+
+        if (results.length === 0) {
+            return res.json({
+                streak: 0
+            });
+        }
+
+        let streak = 1;
+
+        for (let i = 0; i < results.length - 1; i++) {
+
+            const currentDate =
+                new Date(results[i].reading_date);
+
+            const previousDate =
+                new Date(results[i + 1].reading_date);
+
+            const difference =
+                (currentDate - previousDate) /
+                (1000 * 60 * 60 * 24);
+
+            if (difference === 1) {
+                streak++;
+            } else {
+                break;
+            }
+        }
+
+        res.json({
+            streak: streak
+        });
+    });
+});
 
 module.exports = router;
