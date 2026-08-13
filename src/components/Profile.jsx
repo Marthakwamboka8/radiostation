@@ -1,27 +1,73 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const Profile = () => {
   const navigate = useNavigate();
 
   const [user, setUser] = useState(null);
   const [bookmarks, setBookmarks] = useState([]);
+  const [streak, setStreak] = useState(0);
+
+  // =========================
+  // LOAD USER, BOOKMARKS & STREAK
+  // =========================
 
   useEffect(() => {
     const savedUser = JSON.parse(localStorage.getItem("user"));
 
+    // If user is not logged in
     if (!savedUser) {
       navigate("/signin");
       return;
     }
 
+    // Save user information
     setUser(savedUser);
+
+    // =========================
+    // LOAD BOOKMARKS
+    // =========================
 
     const savedBookmarks =
       JSON.parse(localStorage.getItem("bookmarks")) || [];
 
     setBookmarks(savedBookmarks);
+
+    // =========================
+    // LOAD READING STREAK
+    // =========================
+
+    const fetchStreak = async () => {
+      try {
+        const response = await axios.get(
+          `${process.env.REACT_APP_API_URL}/api/reading/streak/${savedUser.id}`
+        );
+
+        console.log(
+          "Reading streak:",
+          response.data.streak
+        );
+
+        setStreak(response.data.streak);
+
+      } catch (error) {
+        console.error(
+          "Failed to fetch reading streak:",
+          error
+        );
+
+        setStreak(0);
+      }
+    };
+
+    fetchStreak();
+
   }, [navigate]);
+
+  // =========================
+  // REMOVE BOOKMARK
+  // =========================
 
   const removeBookmark = (index) => {
     const updatedBookmarks = bookmarks.filter(
@@ -36,20 +82,40 @@ const Profile = () => {
     );
   };
 
+  // =========================
+  // LOGOUT
+  // =========================
+
   const logout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
+
+    setUser(null);
+
     navigate("/signin");
   };
 
+  // =========================
+  // LOADING
+  // =========================
+
   if (!user) {
     return (
-      <div className="profile-loading">
+      <div className="profile-loading text-center py-5">
+
         <div className="spinner-border text-warning"></div>
-        <p className="mt-3">Loading your profile...</p>
+
+        <p className="mt-3">
+          Loading your profile...
+        </p>
+
       </div>
     );
   }
+
+  // =========================
+  // PROFILE PAGE
+  // =========================
 
   return (
     <div className="profile-page">
@@ -108,9 +174,15 @@ const Profile = () => {
 
       <main className="container profile-content">
 
-        {/* Statistics */}
+
+        {/* =========================
+            STATISTICS
+        ========================== */}
 
         <div className="row g-4 mb-5">
+
+
+          {/* READING STREAK */}
 
           <div className="col-md-4">
 
@@ -121,19 +193,29 @@ const Profile = () => {
               </div>
 
               <div>
-                <p>Reading Streak</p>
 
-                <h2>0 days</h2>
+                <p>
+                  Reading Streak
+                </p>
+
+                <h2>
+                  {streak} {streak === 1 ? "day" : "days"}
+                </h2>
 
                 <small>
-                  Keep going!
+                  {streak > 0
+                    ? "Keep going!"
+                    : "Start reading today!"}
                 </small>
+
               </div>
 
             </div>
 
           </div>
 
+
+          {/* BOOKMARKS */}
 
           <div className="col-md-4">
 
@@ -144,7 +226,10 @@ const Profile = () => {
               </div>
 
               <div>
-                <p>Bookmarked Verses</p>
+
+                <p>
+                  Bookmarked Verses
+                </p>
 
                 <h2>
                   {bookmarks.length}
@@ -153,12 +238,15 @@ const Profile = () => {
                 <small>
                   Saved verses
                 </small>
+
               </div>
 
             </div>
 
           </div>
 
+
+          {/* BIBLE JOURNEY */}
 
           <div className="col-md-4">
 
@@ -169,7 +257,10 @@ const Profile = () => {
               </div>
 
               <div>
-                <p>Bible Journey</p>
+
+                <p>
+                  Bible Journey
+                </p>
 
                 <h2>
                   Growing
@@ -178,6 +269,7 @@ const Profile = () => {
                 <small>
                   Keep reading God's Word
                 </small>
+
               </div>
 
             </div>
@@ -193,18 +285,28 @@ const Profile = () => {
 
         <div className="row g-4">
 
-          {/* LEFT SIDE */}
+
+          {/* =========================
+              LEFT SIDE
+          ========================== */}
 
           <div className="col-lg-8">
 
             <div className="profile-section">
 
+
+              {/* BOOKMARK HEADER */}
+
               <div className="section-heading">
 
                 <div>
-                  <span>🔖</span>
+
+                  <span>
+                    🔖
+                  </span>
 
                   <div>
+
                     <h3>
                       My Bookmarks
                     </h3>
@@ -212,6 +314,7 @@ const Profile = () => {
                     <p>
                       Verses you've saved for later
                     </p>
+
                   </div>
 
                 </div>
@@ -222,6 +325,8 @@ const Profile = () => {
 
               </div>
 
+
+              {/* NO BOOKMARKS */}
 
               {bookmarks.length === 0 ? (
 
@@ -236,8 +341,8 @@ const Profile = () => {
                   </h4>
 
                   <p>
-                    Save meaningful Bible verses and
-                    they'll appear here.
+                    Save meaningful Bible verses
+                    and they'll appear here.
                   </p>
 
                   <Link
@@ -250,6 +355,8 @@ const Profile = () => {
                 </div>
 
               ) : (
+
+                /* BOOKMARK LIST */
 
                 <div className="bookmark-list">
 
@@ -303,11 +410,14 @@ const Profile = () => {
           </div>
 
 
-          {/* RIGHT SIDE */}
+          {/* =========================
+              RIGHT SIDE
+          ========================== */}
 
           <div className="col-lg-4">
 
-            {/* Continue Reading */}
+
+            {/* CONTINUE READING */}
 
             <div className="profile-section continue-reading">
 
@@ -320,8 +430,8 @@ const Profile = () => {
               </h3>
 
               <p>
-                Spend a few moments in God's Word
-                today.
+                Spend a few moments in God's
+                Word today.
               </p>
 
               <Link
@@ -334,16 +444,20 @@ const Profile = () => {
             </div>
 
 
-            {/* Account Information */}
+            {/* ACCOUNT INFORMATION */}
 
             <div className="profile-section">
 
               <div className="section-heading simple">
 
                 <div>
-                  <span>👤</span>
+
+                  <span>
+                    👤
+                  </span>
 
                   <div>
+
                     <h3>
                       Account
                     </h3>
@@ -351,7 +465,9 @@ const Profile = () => {
                     <p>
                       Your account information
                     </p>
+
                   </div>
+
                 </div>
 
               </div>
@@ -359,7 +475,11 @@ const Profile = () => {
 
               <div className="account-details">
 
+
+                {/* USERNAME */}
+
                 <div>
+
                   <small>
                     Username
                   </small>
@@ -367,10 +487,14 @@ const Profile = () => {
                   <strong>
                     {user.username}
                   </strong>
+
                 </div>
 
 
+                {/* EMAIL */}
+
                 <div>
+
                   <small>
                     Email
                   </small>
@@ -378,10 +502,14 @@ const Profile = () => {
                   <strong>
                     {user.email}
                   </strong>
+
                 </div>
 
 
+                {/* PHONE */}
+
                 <div>
+
                   <small>
                     Phone
                   </small>
@@ -389,6 +517,7 @@ const Profile = () => {
                   <strong>
                     {user.phone || "Not provided"}
                   </strong>
+
                 </div>
 
               </div>

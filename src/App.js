@@ -19,6 +19,7 @@ import ChapterList from "./components/ChapterList";
 import BibleReader from "./components/BibleReader";
 import VerseList from "./components/VerseList";
 import SearchBible from "./components/SearchBible";
+import Radio from './components/Radio';
 
 // Donations
 import Donate from "./components/Donate";
@@ -35,6 +36,7 @@ import AdminDashboard from "./components/AdminDashboard";
 import AdminDonation from "./components/AdminDonation";
 import AdminPrayerRequests from "./components/AdminPrayerRequests";
 import AdminPrograms from "./components/AdminPrograms";
+import AdminRadio from "./components/AdminRadio";
 
 
 function App() {
@@ -89,6 +91,11 @@ function App() {
   path="/profile"
   element={<Profile />}
 />
+<Route
+path='/radio'
+element={<Radio/>}
+/>
+
 
 
 
@@ -150,6 +157,10 @@ function App() {
           path="/admin/prayers"
           element={<AdminPrayerRequests />}
         />
+        <Route
+  path="/admin/radio"
+  element={<AdminRadio />}
+/>
 
         <Route
           path="/admin/programs"

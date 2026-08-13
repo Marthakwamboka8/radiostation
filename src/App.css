@@ -1456,6 +1456,32 @@ font-size:1.6rem;
     gap: 10px;
   }
 
+
+}
+/* ================= RADIO PAGE ================= */
+
+.radio-hero{
+  padding: 90px 20px;
+}
+
+.radio-card{
+  border-radius:20px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.radio-card:hover{
+  transform: translateY(-6px);
+}
+
+.radio-cover{
+  height:180px;
+  background: linear-gradient(135deg,#f7b500,#8b5a00);
+  color:white;
+}
+
+.radio-card audio{
+  border-radius:12px;
 }
 
 }
