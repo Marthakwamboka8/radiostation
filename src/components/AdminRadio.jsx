@@ -89,10 +89,13 @@ const AdminRadio = () => {
 
       fetchRadioPrograms();
 
-    } catch (error) {
-      console.error(error);
-      alert("Upload failed.");
     }
+catch (error) {
+  console.log(error.response);
+  console.log(error.response?.data);
+
+  alert(JSON.stringify(error.response?.data));
+}
   };
 
   // ===============================
@@ -117,6 +120,7 @@ const AdminRadio = () => {
       console.error(error);
     }
   };
+  console.log(process.env.REACT_APP_API_URL);
 
   return (
     <>
@@ -272,15 +276,15 @@ const AdminRadio = () => {
                     </p>
 
                     <p>{radio.description}</p>
-
                     <audio controls className="w-100">
+  <source
+    src={radio.audio_url}
+    type="audio/mpeg"
+  />
+  Your browser does not support the audio element.
+</audio>
 
-                      <source
-                        src={`${process.env.REACT_APP_API_URL}${radio.audio_url}`}
-                        type="audio/mpeg"
-                      />
-
-                    </audio>
+                  
 
                     <button
                       className="btn btn-danger btn-sm mt-3"
