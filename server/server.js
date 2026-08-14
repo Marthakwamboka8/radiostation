@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const sermonRoutes = require("./routes/sermons");
 
 const donationRoutes = require("./routes/donation");
 const prayerRoutes = require("./routes/prayerrequest");
@@ -21,7 +22,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api", authRoutes);
 app.use("/api", readingRoutes);
 app.use("/api/radio", radioRoutes);
-
+app.use("/api/sermons", sermonRoutes);
 
 app.use("/api/prayer-requests", prayerRoutes);
 app.use("/api/donations", donationRoutes);
