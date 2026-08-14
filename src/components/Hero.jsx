@@ -39,10 +39,6 @@ const todaysVerse =
 
     <div className="text-center py-5">
 
-      <span className="badge bg-danger px-2 py-2 fs-6 mb-4">
-        🔴 CATCH US LIVE AT KAMEME FM EVERY MORNING FROM 5AM
-      </span>
-
       <h1 className="display-3 fw-bold mb-4">
         Rev. Isaiah Kinyanjui Ministries
       </h1>
