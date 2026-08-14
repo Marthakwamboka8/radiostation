@@ -111,7 +111,7 @@ const Footer = () => {
 
         <div className="text-center">
           <p className="mb-1">
-            © {new Date().getFullYear()} Rev. Dr. Isaiah Kinyanjui Ministries.
+            © {new Date().getFullYear()} Rev. Isaiah Kinyanjui Ministries.
             All Rights Reserved.
           </p>
 

@@ -39,12 +39,12 @@ const todaysVerse =
 
     <div className="text-center py-5">
 
-      <span className="badge bg-danger px-4 py-2 fs-6 mb-4">
-        🔴 LIVE NOW
+      <span className="badge bg-danger px-2 py-2 fs-6 mb-4">
+        🔴 CATCH US LIVE AT KAMEME FM EVERY MORNING FROM 5AM
       </span>
 
       <h1 className="display-3 fw-bold mb-4">
-        Rev. Dr. Isaiah Kinyanjui Ministries
+        Rev. Isaiah Kinyanjui Ministries
       </h1>
 
       <p
@@ -52,7 +52,7 @@ const todaysVerse =
         style={{ maxWidth: "750px" }}
       >
         Sharing God's Word through
-        <strong> Live Radio</strong>,
+        <strong> Recorded radio</strong>,
         <strong> Bible Teaching</strong>,
         <strong> Worship</strong>, and
         <strong> Prayer.</strong>
@@ -65,7 +65,7 @@ const todaysVerse =
           onClick={() => navigate("/radio")}
         >
           <FaPlayCircle className="me-2" />
-          Listen Live
+          Radio recordings
         </button>
 
         <button
