@@ -36,7 +36,6 @@ router.get("/", (req, res) => {
   db.query(sql, (err, results) => {
     if (err) {
       console.error(err);
-
       return res.status(500).json({
         message: "Failed to fetch radio programs.",
       });
@@ -51,91 +50,83 @@ router.get("/", (req, res) => {
 // ==========================================
 
 router.get("/:id", (req, res) => {
-  const sql = `
-    SELECT *
-    FROM radio_programs
-    WHERE id = ?
-  `;
+  db.query(
+    "SELECT * FROM radio_programs WHERE id = ?",
+    [req.params.id],
+    (err, results) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).json({
+          message: "Failed to fetch radio program.",
+        });
+      }
 
-  db.query(sql, [req.params.id], (err, results) => {
-    if (err) {
-      console.error(err);
+      if (results.length === 0) {
+        return res.status(404).json({
+          message: "Radio program not found.",
+        });
+      }
 
-      return res.status(500).json({
-        message: "Failed to fetch radio program.",
-      });
+      res.json(results[0]);
     }
-
-    if (results.length === 0) {
-      return res.status(404).json({
-        message: "Radio program not found.",
-      });
-    }
-
-    res.json(results[0]);
-  });
+  );
 });
 
 // ==========================================
 // ADD RADIO PROGRAM
 // ==========================================
 
-router.post("/", upload.single("audio"), (req, res) => {
-  const {
-    title,
-    presenter,
-    description,
-    recorded_date,
-    active,
-  } = req.body;
+router.post("/", (req, res) => {
+  upload.single("audio")(req, res, (uploadError) => {
+    if (uploadError) {
+      console.error("CLOUDINARY ERROR:", uploadError);
 
-  if (!title || !req.file) {
-    return res.status(400).json({
-      message: "Title and audio recording are required.",
-    });
-  }
-
-  // Cloudinary URL
-  const audio_url = req.file.path;
-
-  const sql = `
-    INSERT INTO radio_programs
-    (
-      title,
-      presenter,
-      description,
-      audio_url,
-      recorded_date,
-      active
-    )
-    VALUES (?, ?, ?, ?, ?, ?)
-  `;
-
-  db.query(
-    sql,
-    [
-      title,
-      presenter || null,
-      description || null,
-      audio_url,
-      recorded_date || null,
-      active !== undefined ? active : true,
-    ],
-    (err, result) => {
-      if (err) {
-        console.error(err);
-
-        return res.status(500).json({
-          message: "Failed to add radio program.",
-        });
-      }
-
-      res.status(201).json({
-        message: "Radio program uploaded successfully!",
-        id: result.insertId,
+      return res.status(500).json({
+        message: uploadError.message,
       });
     }
-  );
+
+    const { title, presenter, description, recorded_date, active } = req.body;
+
+    if (!title || !req.file) {
+      return res.status(400).json({
+        message: "Title and audio recording are required.",
+      });
+    }
+
+    const audio_url = req.file.path;
+
+    const sql = `
+      INSERT INTO radio_programs
+      (title, presenter, description, audio_url, recorded_date, active)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `;
+
+    db.query(
+      sql,
+      [
+        title,
+        presenter || null,
+        description || null,
+        audio_url,
+        recorded_date || null,
+        active !== undefined ? active : true,
+      ],
+      (err) => {
+        if (err) {
+          console.error("MYSQL ERROR:", err);
+
+          return res.status(500).json({
+            message: err.message,
+          });
+        }
+
+        res.status(201).json({
+          message: "Radio uploaded successfully!",
+        });
+      }
+    );
+  });
 });
 
 // ==========================================
@@ -143,30 +134,29 @@ router.post("/", upload.single("audio"), (req, res) => {
 // ==========================================
 
 router.delete("/:id", (req, res) => {
-  const sql = `
-    DELETE FROM radio_programs
-    WHERE id = ?
-  `;
+  db.query(
+    "DELETE FROM radio_programs WHERE id = ?",
+    [req.params.id],
+    (err, result) => {
+      if (err) {
+        console.error(err);
 
-  db.query(sql, [req.params.id], (err, result) => {
-    if (err) {
-      console.error(err);
+        return res.status(500).json({
+          message: "Failed to delete radio program.",
+        });
+      }
 
-      return res.status(500).json({
-        message: "Failed to delete radio program.",
+      if (result.affectedRows === 0) {
+        return res.status(404).json({
+          message: "Radio program not found.",
+        });
+      }
+
+      res.json({
+        message: "Radio program deleted successfully!",
       });
     }
-
-    if (result.affectedRows === 0) {
-      return res.status(404).json({
-        message: "Radio program not found.",
-      });
-    }
-
-    res.json({
-      message: "Radio program deleted successfully!",
-    });
-  });
+  );
 });
 
 module.exports = router;
