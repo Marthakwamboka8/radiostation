@@ -214,7 +214,7 @@ const todaysVerse =
       <div className="col-lg-2 col-md-4 col-6">
         <button
           className="btn btn-light w-100 p-4 shadow rounded-4"
-          onClick={() => navigate("/sermons")}
+          onClick={() => navigate("/sermon")}
         >
           🎙
           <h6 className="mt-3">Sermons</h6>

@@ -75,7 +75,7 @@ const Navbar = () => {
                   Bible
                 </Link>
 
-                <Link className="nav-link" to="/sermons">
+                <Link className="nav-link" to="/sermon">
                   Sermons
                 </Link>
 
