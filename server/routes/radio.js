@@ -4,23 +4,20 @@ const db = require("../config/db");
 
 const multer = require("multer");
 const { CloudinaryStorage } = require("multer-storage-cloudinary");
+const multer = require("multer");
 const cloudinary = require("../config/cloudinary");
-
-// ==========================================
-// CLOUDINARY STORAGE
-// ==========================================
 
 const storage = new CloudinaryStorage({
   cloudinary,
-  params: {
+  params: async (req, file) => ({
     folder: "rev-isaiah-radio",
     resource_type: "video",
-    allowed_formats: ["mp3", "wav", "ogg", "m4a", "mpeg"],
-  },
+    format: file.originalname.split(".").pop(),
+    public_id: `${Date.now()}-${file.originalname.replace(/\s+/g, "-")}`,
+  }),
 });
 
 const upload = multer({ storage });
-
 // ==========================================
 // GET ALL RADIO PROGRAMS
 // ==========================================
