@@ -65,6 +65,13 @@ const AdminNavbar = () => {
                                 Programs
                             </NavLink>
                         </li>
+                        <li className="nav-item">
+                        <NavLink
+                           className="nav-link"
+                            to="/admin/sermons">
+                                sermons
+                                </NavLink>
+                            </li>
 
                         <li className="nav-item">
                             <NavLink
@@ -83,6 +90,7 @@ const AdminNavbar = () => {
                                 Logout
                             </button>
                         </li>
+   
 
                     </ul>
 

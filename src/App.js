@@ -20,6 +20,7 @@ import BibleReader from "./components/BibleReader";
 import VerseList from "./components/VerseList";
 import SearchBible from "./components/SearchBible";
 import Radio from './components/Radio';
+import AdminSermons from "./components/AdminSermons";
 
 // Donations
 import Donate from "./components/Donate";
@@ -127,6 +128,7 @@ element={<Radio/>}
           path="/bible/search"
           element={<SearchBible />}
         />
+        <Route path="/admin/sermons" element={<AdminSermons />} />
 
         <Route
           path="/bible/verse"
