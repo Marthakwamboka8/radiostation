@@ -1,8 +1,6 @@
 const express = require("express");
 const router = express.Router();
 const db = require("../config/db");
-
-const multer = require("multer");
 const { CloudinaryStorage } = require("multer-storage-cloudinary");
 const multer = require("multer");
 const cloudinary = require("../config/cloudinary");
