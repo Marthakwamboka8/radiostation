@@ -1483,6 +1483,22 @@ font-size:1.6rem;
 .radio-card audio{
   border-radius:12px;
 }
+.sermon-card{
+  border-radius:18px;
+  transition:0.3s ease;
+  background:#fff;
+}
+
+.sermon-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 30px rgba(212,160,23,.18)!important;
+}
+
+.sermon-card hr{
+  border-top:2px solid #D4A017;
+  width:70px;
+  opacity:1;
+}
 
 }
 

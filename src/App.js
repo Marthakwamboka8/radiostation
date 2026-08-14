@@ -38,6 +38,8 @@ import AdminDonation from "./components/AdminDonation";
 import AdminPrayerRequests from "./components/AdminPrayerRequests";
 import AdminPrograms from "./components/AdminPrograms";
 import AdminRadio from "./components/AdminRadio";
+import Sermon from "./components/Sermon";
+
 
 
 function App() {
@@ -58,6 +60,7 @@ function App() {
           path="/"
           element={<Home />}
         />
+        <Route path="/sermon" element={<Sermon />} />
 
         <Route
           path="/programs"

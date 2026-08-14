@@ -379,12 +379,12 @@ const AdminDashboard = () => {
 
 
                 <h2>
-                  365
+                  each sunday
                 </h2>
 
 
                 <p>
-                  Devotions
+                  sermons
                 </p>
 
               </div>
@@ -566,17 +566,17 @@ const AdminDashboard = () => {
 
 
                 <h4>
-                  Devotions
+                  sermons
                 </h4>
 
 
                 <p>
-                  Publish today's devotional and reflections.
+                  Publish the most recent sermon
                 </p>
 
 
                 <Link
-                  to="/admin/devotions"
+                  to="/admin/sermons"
                   className="btn btn-warning btn-sm rounded-pill px-4"
                 >
 
@@ -679,7 +679,7 @@ const AdminDashboard = () => {
                   </li>
 
                   <li>
-                    📖 Devotion published
+                    📖 Sermons published
                   </li>
 
                 </ul>

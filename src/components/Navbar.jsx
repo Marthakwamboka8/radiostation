@@ -1,29 +1,46 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [user, setUser] = useState(null);
+  const navigate = useNavigate();
 
+  // Check if a user is logged in
   useEffect(() => {
-    const loggedUser = JSON.parse(localStorage.getItem("user"));
-    setUser(loggedUser);
+    const storedUser = localStorage.getItem("user");
+
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    }
+
+    // Updates navbar after login/logout
+    const syncUser = () => {
+      const currentUser = localStorage.getItem("user");
+      setUser(currentUser ? JSON.parse(currentUser) : null);
+    };
+
+    window.addEventListener("storage", syncUser);
+
+    return () => {
+      window.removeEventListener("storage", syncUser);
+    };
   }, []);
 
+  // Logout
   const logout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
     setUser(null);
+    navigate("/");
   };
 
   return (
     <section className="row">
       <div className="col-12">
-
         <nav className="navbar navbar-expand-lg custom-navbar">
-
           <div className="container">
 
-            {/* Website Name */}
+            {/* Logo */}
             <Link
               className="navbar-brand text-warning fw-bold fs-3"
               to="/"
@@ -31,30 +48,24 @@ const Navbar = () => {
               📻 Rev. Isaiah Kinyanjui
             </Link>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Toggle */}
             <button
               className="navbar-toggler"
               type="button"
               data-bs-toggle="collapse"
               data-bs-target="#navbarCollapse"
-              aria-controls="navbarCollapse"
-              aria-expanded="false"
-              aria-label="Toggle navigation"
             >
               <span className="navbar-toggler-icon"></span>
             </button>
 
-            {/* Navigation */}
             <div
               className="collapse navbar-collapse"
               id="navbarCollapse"
             >
-
+              {/* Center Navigation */}
               <div className="navbar-nav mx-auto">
 
-                <Link className="nav-link" to="/">
-                  Home
-                </Link>
+                <Link className="nav-link" to="/">Home</Link>
 
                 <Link className="nav-link" to="/radio">
                   Live Radio
@@ -80,7 +91,6 @@ const Navbar = () => {
                   Donate
                 </Link>
 
-                {/* Instagram-style profile button */}
                 {user && (
                   <Link
                     to="/profile"
@@ -90,23 +100,17 @@ const Navbar = () => {
                     👤
                   </Link>
                 )}
-
               </div>
 
-              {/* Right side buttons */}
+              {/* Right Side */}
               <div className="d-flex align-items-center gap-2">
 
                 {user ? (
                   <>
-                    {/* Username */}
-                    <Link
-                      to="/profile"
-                      className="text-light me-2 text-decoration-none"
-                    >
+                    <span className="text-light fw-semibold">
                       Welcome, {user.username}
-                    </Link>
+                    </span>
 
-                    {/* Logout */}
                     <button
                       className="btn btn-warning rounded-pill px-4"
                       onClick={logout}
@@ -116,28 +120,25 @@ const Navbar = () => {
                   </>
                 ) : (
                   <>
-                    {/* Signup */}
                     <Link
                       to="/signup"
                       className="btn btn-outline-warning rounded-pill"
                     >
-                      Sign up
+                      Sign Up
                     </Link>
 
-                    {/* User Signin */}
                     <Link
                       to="/signin"
-                      className="btn btn-outline-warning rounded-pill"
+                      className="btn btn-warning rounded-pill px-4"
                     >
                       Sign In
                     </Link>
 
-                    {/* Admin Signin */}
                     <Link
                       to="/adminlogin"
-                      className="btn btn-outline-warning rounded-pill"
+                      className="btn btn-outline-light rounded-pill"
                     >
-                      Admin Sign In
+                      Admin
                     </Link>
                   </>
                 )}
@@ -146,9 +147,7 @@ const Navbar = () => {
 
             </div>
           </div>
-
         </nav>
-
       </div>
     </section>
   );
