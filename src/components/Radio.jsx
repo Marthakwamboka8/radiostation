@@ -51,7 +51,6 @@ const Radio = () => {
     </p>
   </div>
 </section>
-
       {/* Recordings */}
       <div className="container py-5">
 
@@ -106,13 +105,14 @@ const Radio = () => {
                       {radio.description}
                     </p>
 
-                    <audio controls className="w-100 mt-3">
-                      <source
-                        src={`${process.env.REACT_APP_API_URL}${radio.audio_url}`}
-                        type="audio/mpeg"
-                      />
-                      Your browser does not support audio.
-                    </audio>
+                   <audio
+  controls
+  className="w-100 mt-3"
+  src={radio.audio_url}
+  preload="metadata"
+>
+  Your browser does not support audio.
+</audio>
 
                   </div>
 
