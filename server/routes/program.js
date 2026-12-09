@@ -1,9 +1,10 @@
 const express = require("express");
 const router = express.Router();
 const db = require("../config/db");
+const requireAdmin = require("../middleware/requireAdmin");
 
 /* ===========================
-   ADD A NEW PROGRAM
+   PUBLIC PROGRAM LIST
 =========================== */
 router.get("/public", (req, res) => {
 
@@ -25,7 +26,10 @@ router.get("/public", (req, res) => {
     db.query(sql, (err, results) => {
 
         if (err) {
-            return res.status(500).json(err);
+            console.error(err);
+            return res.status(500).json({
+                message: "Failed to fetch programs."
+            });
         }
 
         res.json(results);
@@ -34,7 +38,10 @@ router.get("/public", (req, res) => {
 
 });
 
-router.post("/", (req, res) => {
+/* ===========================
+   ADD A NEW PROGRAM (admin only)
+=========================== */
+router.post("/", requireAdmin, (req, res) => {
 
     const {
         title,
@@ -86,10 +93,10 @@ router.post("/", (req, res) => {
 
 
 /* ===========================
-   GET ALL PROGRAMS
+   GET ALL PROGRAMS (admin only)
 =========================== */
 
-router.get("/", (req, res) => {
+router.get("/", requireAdmin, (req, res) => {
 
     const sql = `
         SELECT *
@@ -125,10 +132,10 @@ router.get("/", (req, res) => {
 
 
 /* ===========================
-   UPDATE PROGRAM
+   UPDATE PROGRAM (admin only)
 =========================== */
 
-router.put("/:id", (req, res) => {
+router.put("/:id", requireAdmin, (req, res) => {
 
     const { id } = req.params;
 
@@ -193,10 +200,10 @@ router.put("/:id", (req, res) => {
 
 
 /* ===========================
-   DELETE PROGRAM
+   DELETE PROGRAM (admin only)
 =========================== */
 
-router.delete("/:id", (req, res) => {
+router.delete("/:id", requireAdmin, (req, res) => {
 
     const { id } = req.params;
 

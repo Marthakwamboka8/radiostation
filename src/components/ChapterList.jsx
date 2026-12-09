@@ -10,7 +10,7 @@ const ChapterList = () => {
   useEffect(() => {
     const loadBook = async () => {
       try {
-        const data = await import(`../data/bible/${book}.json`);
+        const data = await import(`../data/Bible/${book}.json`);
         console.log("Imported data:", data);
 console.log("Default:", data.default);
 

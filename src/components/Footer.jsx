@@ -2,9 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
-  FaFacebookF,
-  FaInstagram,
-  FaYoutube,
+
   FaPhoneAlt,
   FaEnvelope,
   FaMapMarkerAlt,
@@ -60,49 +58,6 @@ const Footer = () => {
                       <h6 className="mt-3">send your prayer request</h6>
                     </button>
 
-          </div>
-
-          {/* Stay Connected */}
-          <div className="col-md-4 mb-4">
-            <h3 className="text-warning mb-3">
-              Stay Connected
-            </h3>
-
-            <p>
-              Follow us on social media for live broadcasts, daily devotionals,
-              ministry updates, and upcoming events.
-            </p>
-
-            <div className="d-flex gap-3 mt-3">
-
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline-light rounded-circle"
-              >
-                <FaFacebookF />
-              </a>
-
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline-light rounded-circle"
-              >
-                <FaInstagram />
-              </a>
-
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline-light rounded-circle"
-              >
-                <FaYoutube />
-              </a>
-
-            </div>
           </div>
 
         </div>

@@ -1,6 +1,8 @@
+
 import React, { useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import "./Signup.css";
 
 const Signup = () => {
   const [username, setUsername] = useState("");
@@ -11,17 +13,20 @@ const Signup = () => {
 
   const [strength, setStrength] = useState("");
 
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
-  const checkPasswordStrength = (password) => {
-    if (password.length < 6) {
+  const checkPasswordStrength = (value) => {
+    if (value.length < 6) {
       setStrength("Weak");
     } else if (
-      password.match(/[A-Z]/) &&
-      password.match(/[0-9]/) &&
-      password.match(/[!@#$%^&*]/)
+      /[A-Z]/.test(value) &&
+      /[0-9]/.test(value) &&
+      /[!@#$%^&*]/.test(value)
     ) {
       setStrength("Strong");
     } else {
@@ -35,7 +40,13 @@ const Signup = () => {
     setError("");
     setSuccess("");
 
-    if (!username || !email || !phone || !password || !confirmPassword) {
+    if (
+      !username.trim() ||
+      !email.trim() ||
+      !phone.trim() ||
+      !password ||
+      !confirmPassword
+    ) {
       setError("Please fill in all fields.");
       return;
     }
@@ -51,14 +62,17 @@ const Signup = () => {
       const response = await axios.post(
         `${process.env.REACT_APP_API_URL}/api/signup`,
         {
-          username,
-          email,
-          phone,
+          username: username.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
           password,
         }
       );
 
-      setSuccess(response.data.message);
+      setSuccess(
+        response.data.message ||
+        "Your account has been created successfully."
+      );
 
       setUsername("");
       setEmail("");
@@ -66,165 +80,209 @@ const Signup = () => {
       setPassword("");
       setConfirmPassword("");
       setStrength("");
+      setShowPassword(false);
+      setShowConfirmPassword(false);
 
     } catch (err) {
-      console.error(err);
+      console.error("SIGNUP ERROR:", err);
+
       setError(
-  err.response?.data?.message ||
-  err.message ||
-  "Unable to create account. Please try again."
-);
-
-console.log("SIGNUP ERROR:", err);
-console.log("SERVER RESPONSE:", err.response?.data);
-console.log("STATUS:", err.response?.status);
-
+        err.response?.data?.message ||
+        "Unable to create your account. Please try again."
+      );
     } finally {
       setLoading(false);
     }
   };
 
+  const EyeIcon = ({ visible }) => (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      {visible ? (
+        <>
+          <path d="M3 3l18 18" />
+          <path d="M10.6 10.6a2 2 0 002.8 2.8" />
+          <path d="M9.9 5.2A11 11 0 0121 12s-3 7-9 7a9 9 0 01-4.1-1" />
+          <path d="M6.2 6.2C3.9 7.8 3 12 3 12s1.5 3.5 5 5.5" />
+        </>
+      ) : (
+        <>
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+        </>
+      )}
+    </svg>
+  );
+
   return (
-    <div
-      className="container-fluid d-flex justify-content-center align-items-center"
-      style={{
-        minHeight: "100vh",
-        backgroundImage:
-          "linear-gradient(rgba(48,34,0,0.82), rgba(24,18,5,0.92)), url('/images/bible.avif')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      <div
-        className="card shadow-lg p-4"
-        style={{
-          width: "100%",
-          maxWidth: "500px",
-          borderRadius: "20px",
-          backgroundColor: "rgba(255,255,255,0.96)",
-        }}
-      >
-        <h2
-          className="text-center mb-2"
-          style={{
-            color: "#8B5A00",
-            fontWeight: "bold",
-          }}
-        >
-          Create Your Account
-        </h2>
+    <main className="signup-page">
+      <div className="signup-overlay">
+        <div className="signup-card">
 
-        <p className="text-center text-muted mb-4">
-          Join Rev. Isaiah Kinyanjui Ministries
-        </p>
+          <div className="signup-header">
+            <span className="signup-label">
+              REV. ISAIAH KINYANJUI MINISTRIES
+            </span>
 
-        {loading && (
-          <div className="alert alert-warning">
-            Creating your account...
+            <h1>Create your account</h1>
+
+            <p>
+              Join our community and stay connected
+              with our ministry.
+            </p>
           </div>
-        )}
 
-        {success && (
-          <div className="alert alert-success">
-            {success}
-          </div>
-        )}
-
-        {error && (
-          <div className="alert alert-danger">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            className="form-control mb-3"
-            placeholder="👤 Username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-          />
-
-          <input
-            type="email"
-            className="form-control mb-3"
-            placeholder="✉ Email Address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-
-          <input
-            type="tel"
-            className="form-control mb-3"
-            placeholder="📞 Phone Number"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-          />
-
-          <input
-            type="password"
-            className="form-control"
-            placeholder="🔒 Password"
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              checkPasswordStrength(e.target.value);
-            }}
-          />
-
-          {password && (
-            <small
-              style={{
-                color:
-                  strength === "Weak"
-                    ? "red"
-                    : strength === "Medium"
-                    ? "orange"
-                    : "green",
-              }}
-            >
-              Password Strength: {strength}
-            </small>
+          {success && (
+            <div className="signup-message success-message" role="status">
+              {success}
+            </div>
           )}
 
-          <input
-            type="password"
-            className="form-control mt-3 mb-4"
-            placeholder="🔒 Confirm Password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-          />
+          {error && (
+            <div className="signup-message error-message" role="alert">
+              {error}
+            </div>
+          )}
 
-          <button
-            type="submit"
-            className="btn w-100"
-            disabled={loading}
-            style={{
-              backgroundColor: "#C69214",
-              color: "white",
-              fontWeight: "bold",
-              borderRadius: "30px",
-            }}
-          >
-            {loading ? "Creating Account..." : "Create Account"}
-          </button>
+          <form onSubmit={handleSubmit}>
 
-          <div className="text-center mt-4">
-            Already have an account?{" "}
-            <Link
-              to="/signin"
-              style={{
-                color: "#8B5A00",
-                fontWeight: "bold",
-                textDecoration: "none",
-              }}
+            <div className="signup-field">
+              <label htmlFor="username">Username</label>
+              <input
+                id="username"
+                type="text"
+                placeholder="Enter your username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                autoComplete="username"
+                required
+              />
+            </div>
+
+            <div className="signup-field">
+              <label htmlFor="email">Email address</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="Enter your email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+                required
+              />
+            </div>
+
+            <div className="signup-field">
+              <label htmlFor="phone">Phone number</label>
+              <input
+                id="phone"
+                type="tel"
+                placeholder="Enter your phone number"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                autoComplete="tel"
+                required
+              />
+            </div>
+
+            {/* Password */}
+            <div className="signup-field">
+              <label htmlFor="password">Password</label>
+
+              <div className="password-input-wrapper">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Create a password"
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    checkPasswordStrength(e.target.value);
+                  }}
+                  autoComplete="new-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                >
+                  <EyeIcon visible={showPassword} />
+                </button>
+              </div>
+
+              {password && (
+                <div className="password-strength">
+                  <div className="strength-track">
+                    <div
+                      className={`strength-fill ${strength.toLowerCase()}`}
+                    />
+                  </div>
+
+                  <span className={`strength-text ${strength.toLowerCase()}`}>
+                    Password strength: {strength}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Confirm Password */}
+            <div className="signup-field">
+              <label htmlFor="confirmPassword">Confirm password</label>
+
+              <div className="password-input-wrapper">
+                <input
+                  id="confirmPassword"
+                  type={showConfirmPassword ? "text" : "password"}
+                  placeholder="Confirm your password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  autoComplete="new-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() =>
+                    setShowConfirmPassword((prev) => !prev)
+                  }
+                  aria-label={
+                    showConfirmPassword
+                      ? "Hide confirm password"
+                      : "Show confirm password"
+                  }
+                  aria-pressed={showConfirmPassword}
+                >
+                  <EyeIcon visible={showConfirmPassword} />
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="signup-button"
+              disabled={loading}
             >
-              Sign In
-            </Link>
+              {loading ? "Creating account..." : "Create account"}
+            </button>
+
+          </form>
+
+          <div className="signup-footer">
+            <span>Already have an account?</span>
+            <Link to="/signin">Sign in</Link>
           </div>
-        </form>
+
+          <div className="signup-bottom-note">
+            By creating an account, you join our ministry community.
+          </div>
+
+        </div>
       </div>
-    </div>
+    </main>
   );
 };
 

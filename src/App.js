@@ -18,10 +18,10 @@ import BibleBooks from "./components/BibleBooks";
 import ChapterList from "./components/ChapterList";
 import BibleReader from "./components/BibleReader";
 import VerseList from "./components/VerseList";
+
 import SearchBible from "./components/SearchBible";
 import Radio from './components/Radio';
 import AdminSermons from "./components/AdminSermons";
-
 // Donations
 import Donate from "./components/Donate";
 
@@ -32,7 +32,7 @@ import Prayerrequest from "./components/Prayerrequest";
 import Programs from "./components/Programs";
 
 // Admin
-import AdminLogin from "./components/AdminLogin";
+import RequireAdmin from "./components/RequireAdmin";
 import AdminDashboard from "./components/AdminDashboard";
 import AdminDonation from "./components/AdminDonation";
 import AdminPrayerRequests from "./components/AdminPrayerRequests";
@@ -87,20 +87,20 @@ function App() {
           element={<Signup />}
         />
 
-          <Route
-    path="/signin"
-    element={<UserSignin />}
-  />
-  <Route
-  path="/profile"
-  element={<Profile />}
-/>
-<Route
-path='/radio'
-element={<Radio/>}
-/>
+        <Route
+          path="/signin"
+          element={<UserSignin />}
+        />
 
+        <Route
+          path="/profile"
+          element={<Profile />}
+        />
 
+        <Route
+          path="/radio"
+          element={<Radio />}
+        />
 
 
         {/* =========================
@@ -131,7 +131,6 @@ element={<Radio/>}
           path="/bible/search"
           element={<SearchBible />}
         />
-        <Route path="/admin/sermons" element={<AdminSermons />} />
 
         <Route
           path="/bible/verse"
@@ -140,36 +139,37 @@ element={<Radio/>}
 
 
         {/* =========================
-            ADMIN
+            ADMIN (protected)
         ========================== */}
 
         <Route
-          path="/adminlogin"
-          element={<AdminLogin />}
+          path="/admin/sermons"
+          element={<RequireAdmin><AdminSermons /></RequireAdmin>}
         />
 
         <Route
           path="/admin/dashboard"
-          element={<AdminDashboard />}
+          element={<RequireAdmin><AdminDashboard /></RequireAdmin>}
         />
 
         <Route
           path="/admin/donation"
-          element={<AdminDonation />}
+          element={<RequireAdmin><AdminDonation /></RequireAdmin>}
         />
 
         <Route
           path="/admin/prayers"
-          element={<AdminPrayerRequests />}
+          element={<RequireAdmin><AdminPrayerRequests /></RequireAdmin>}
         />
+
         <Route
-  path="/admin/radio"
-  element={<AdminRadio />}
-/>
+          path="/admin/radio"
+          element={<RequireAdmin><AdminRadio /></RequireAdmin>}
+        />
 
         <Route
           path="/admin/programs"
-          element={<AdminPrograms />}
+          element={<RequireAdmin><AdminPrograms /></RequireAdmin>}
         />
 
       </Routes>

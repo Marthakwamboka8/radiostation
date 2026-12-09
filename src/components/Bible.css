@@ -1,0 +1,129 @@
+
+.bible-page {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #ffffff;
+}
+
+.bible-overlay {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 22, 14, 0.88),
+    rgba(15, 15, 15, 0.94)
+  );
+}
+
+.bible-content {
+  max-width: 1050px;
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+
+.bible-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 50px;
+}
+
+.bible-eyebrow {
+  display: inline-block;
+  color: #e8bd77;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.bible-header h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 600;
+  margin-bottom: 18px;
+  letter-spacing: -1px;
+}
+
+.bible-header p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.bible-search-section {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+}
+
+.bible-search-section h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.bible-search-section > p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.92rem;
+  margin-bottom: 25px;
+}
+
+.bible-bookmarks {
+  max-width: 760px;
+  margin: 30px auto 0;
+}
+
+.bible-action {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.bible-open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: #d6a75e;
+  color: #211a12;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.bible-open-button:hover {
+  background: #edc47f;
+  color: #211a12;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 768px) {
+  .bible-content {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .bible-header {
+    margin-bottom: 35px;
+  }
+
+  .bible-search-section {
+    padding: 22px 18px;
+  }
+
+  .bible-header p {
+    font-size: 0.95rem;
+  }
+
+  .bible-page {
+    background-attachment: scroll;
+  }
+}

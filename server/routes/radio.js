@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const db = require("../config/db");
+const requireAdmin = require("../middleware/requireAdmin");
 const { CloudinaryStorage } = require("multer-storage-cloudinary");
 const multer = require("multer");
 const cloudinary = require("../config/cloudinary");
@@ -16,8 +17,9 @@ const storage = new CloudinaryStorage({
 });
 
 const upload = multer({ storage });
+
 // ==========================================
-// GET ALL RADIO PROGRAMS
+// GET ALL RADIO PROGRAMS (public)
 // ==========================================
 
 router.get("/", (req, res) => {
@@ -41,7 +43,7 @@ router.get("/", (req, res) => {
 });
 
 // ==========================================
-// GET ONE RADIO PROGRAM
+// GET ONE RADIO PROGRAM (public)
 // ==========================================
 
 router.get("/:id", (req, res) => {
@@ -68,16 +70,17 @@ router.get("/:id", (req, res) => {
 });
 
 // ==========================================
-// ADD RADIO PROGRAM
+// ADD RADIO PROGRAM (admin only)
+// The admin check runs BEFORE the Cloudinary upload
 // ==========================================
 
-router.post("/", (req, res) => {
+router.post("/", requireAdmin, (req, res) => {
   upload.single("audio")(req, res, (uploadError) => {
     if (uploadError) {
       console.error("CLOUDINARY ERROR:", uploadError);
 
       return res.status(500).json({
-        message: uploadError.message,
+        message: "Upload failed. Please try again.",
       });
     }
 
@@ -112,7 +115,7 @@ router.post("/", (req, res) => {
           console.error("MYSQL ERROR:", err);
 
           return res.status(500).json({
-            message: err.message,
+            message: "Failed to save radio program.",
           });
         }
 
@@ -125,10 +128,10 @@ router.post("/", (req, res) => {
 });
 
 // ==========================================
-// DELETE RADIO PROGRAM
+// DELETE RADIO PROGRAM (admin only)
 // ==========================================
 
-router.delete("/:id", (req, res) => {
+router.delete("/:id", requireAdmin, (req, res) => {
   db.query(
     "DELETE FROM radio_programs WHERE id = ?",
     [req.params.id],

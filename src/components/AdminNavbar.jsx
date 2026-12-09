@@ -8,6 +8,7 @@ const AdminNavbar = () => {
     const logout = () => {
 
         localStorage.removeItem("admin");
+        localStorage.removeItem("adminToken");
 
         navigate("/signin");
 
@@ -65,13 +66,15 @@ const AdminNavbar = () => {
                                 Programs
                             </NavLink>
                         </li>
+
                         <li className="nav-item">
-                        <NavLink
-                           className="nav-link"
-                            to="/admin/sermons">
+                            <NavLink
+                                className="nav-link"
+                                to="/admin/sermons"
+                            >
                                 sermons
-                                </NavLink>
-                            </li>
+                            </NavLink>
+                        </li>
 
                         <li className="nav-item">
                             <NavLink
@@ -90,7 +93,6 @@ const AdminNavbar = () => {
                                 Logout
                             </button>
                         </li>
-   
 
                     </ul>
 

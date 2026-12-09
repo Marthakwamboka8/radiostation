@@ -47,7 +47,7 @@ const BibleReader = () => {
   useEffect(() => {
     const loadChapter = async () => {
       try {
-        const data = await import(`../data/bible/${book}.json`);
+        const data = await import(`../data/Bible/${book}.json`);
 
         const selectedChapter = data.default.chapters.find(
           (c) => Number(c.chapter) === Number(chapter)

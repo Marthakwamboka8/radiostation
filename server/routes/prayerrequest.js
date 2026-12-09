@@ -1,8 +1,9 @@
 const express = require("express");
 const router = express.Router();
 const db = require("../config/db");
+const requireAdmin = require("../middleware/requireAdmin");
 
-// Submit prayer request
+// Submit prayer request (public)
 router.post("/", (req, res) => {
 
     const { name, email, category, request, privateRequest } = req.body;
@@ -40,8 +41,8 @@ router.post("/", (req, res) => {
 
 });
 
-// View all prayer requests
-router.get("/", (req, res) => {
+// View all prayer requests (admin only)
+router.get("/", requireAdmin, (req, res) => {
 
     const sql = `
         SELECT *
@@ -62,8 +63,10 @@ router.get("/", (req, res) => {
 
     });
 
-});// Mark prayer request as prayed
-router.put("/:id", (req, res) => {
+});
+
+// Mark prayer request as prayed (admin only)
+router.put("/:id", requireAdmin, (req, res) => {
 
     const { id } = req.params;
 
@@ -90,8 +93,8 @@ router.put("/:id", (req, res) => {
 
 });
 
-// Delete prayer request
-router.delete("/:id", (req, res) => {
+// Delete prayer request (admin only)
+router.delete("/:id", requireAdmin, (req, res) => {
 
     const { id } = req.params;
 
@@ -116,9 +119,5 @@ router.delete("/:id", (req, res) => {
     });
 
 });
-
-module.exports = router;
-
-
 
 module.exports = router;

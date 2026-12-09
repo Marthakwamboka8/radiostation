@@ -29,7 +29,7 @@ const Prayerrequest = () => {
 
    
 
-    alert("🙏 Thank you. Your prayer request has been submitted successfully.");
+    alert("Thank you. Your prayer request has been submitted successfully.");
 
     setFormData({
       name: "",
@@ -55,10 +55,10 @@ const Prayerrequest = () => {
 
       <div className="pr-header">
         <h5 className="station-name">
-          📻 Rev. Isaiah Kinyanjui Radio
+          Rev. Isaiah Kinyanjui Radio
         </h5>
 
-        <h2>🙏 Prayer Request</h2>
+        <h2>Prayer Request</h2>
 
         <p>
           We believe in the power of prayer. Share your request with us and
@@ -148,11 +148,11 @@ const Prayerrequest = () => {
         </div>
 
         <button type="submit">
-          🙏 Submit Prayer Request
+          Submit Prayer Request
         </button>
 
         <p className="pr-note">
-          🔒 Every prayer request is treated with love, respect and confidentiality.
+          Every prayer request is treated with love, respect and confidentiality.
         </p>
 
       </form>

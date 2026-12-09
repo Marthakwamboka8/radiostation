@@ -1,257 +1,184 @@
+
 import React from "react";
-import DailyVerses from "../data/dailyVerses";
 import { useNavigate } from "react-router-dom";
+import DailyVerses from "../data/dailyVerses";
 import {
-  FaPlayCircle,
+  FaPlay,
   FaBible,
   FaPray,
   FaBroadcastTower,
   FaCalendarAlt,
   FaHeart,
+  FaMicrophone,
 } from "react-icons/fa";
+import "./Hero.css";
 
 const Hero = () => {
   const navigate = useNavigate();
+
   const today = new Date();
 
-const dayOfYear = Math.floor(
-  (today - new Date(today.getFullYear(), 0, 0)) /
-    (1000 * 60 * 60 * 24)
-);
+  const dayOfYear = Math.floor(
+    (today - new Date(today.getFullYear(), 0, 0)) /
+      (1000 * 60 * 60 * 24)
+  );
 
-const todaysVerse =
-  DailyVerses[dayOfYear % DailyVerses.length];
+  const todaysVerse =
+    DailyVerses[dayOfYear % DailyVerses.length];
+
+  const quickLinks = [
+    {
+      title: "Radio",
+      icon: <FaBroadcastTower />,
+      path: "/radio",
+    },
+    {
+      title: "Bible",
+      icon: <FaBible />,
+      path: "/bible",
+    },
+    {
+      title: "Sermons",
+      icon: <FaMicrophone />,
+      path: "/sermon",
+    },
+    {
+      title: "Programs",
+      icon: <FaCalendarAlt />,
+      path: "/Programs",
+    },
+    {
+      title: "Prayer Request",
+      icon: <FaPray />,
+      path: "/Prayerrequest",
+    },
+    {
+      title: "Donate",
+      icon: <FaHeart />,
+      path: "/donate",
+    },
+  ];
 
   return (
-   <section
-  className="hero-section text-white py-5"
-  style={{
-    minHeight: "100vh",
-    backgroundImage:
-      "linear-gradient(rgba(10,10,10,.65), rgba(10,10,10,.65)), url('/images/cross.avif')",
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-  }}
->
-  <div className="container">
+    <main className="hero-section">
 
-    {/* ================= HERO ================= */}
+      {/* HERO INTRODUCTION */}
+      <section className="hero-intro">
+        <div className="hero-content">
 
-    <div className="text-center py-5">
+          <p className="hero-eyebrow">
+            REV. ISAIAH KINYANJUI MINISTRIES
+          </p>
 
-      <h1 className="display-3 fw-bold mb-4">
-        Rev. Isaiah Kinyanjui Ministries
-      </h1>
+          <h1>
+            Sharing God's Word,
+            <span> Inspiring Lives.</span>
+          </h1>
 
-      <p
-        className="lead mx-auto"
-        style={{ maxWidth: "750px" }}
-      >
-        Sharing God's Word through
-        <strong> Recorded radio</strong>,
-        <strong> Bible Teaching</strong>,
-        <strong> Worship</strong>, and
-        <strong> Prayer.</strong>
-      </p>
+          <p className="hero-description">
+            Listen to recorded radio teachings, grow through
+            God's Word, worship and find encouragement through prayer.
+          </p>
 
-      <div className="d-flex justify-content-center flex-wrap gap-3 mt-5">
+          <div className="hero-actions">
+            <button
+              className="hero-btn hero-btn-primary"
+              onClick={() => navigate("/radio")}
+            >
+              <FaPlay />
+              Listen to Radio
+            </button>
 
-        <button
-          className="btn btn-warning btn-lg rounded-pill px-4"
-          onClick={() => navigate("/radio")}
-        >
-          <FaPlayCircle className="me-2" />
-          Radio recordings
-        </button>
+            <button
+              className="hero-btn hero-btn-outline"
+              onClick={() => navigate("/bible")}
+            >
+              <FaBible />
+              Read the Bible
+            </button>
 
-        <button
-          className="btn btn-outline-light btn-lg rounded-pill px-4"
-          onClick={() => navigate("/bible")}
-        >
-          <FaBible className="me-2" />
-          Read Bible
-        </button>
+            <button
+              className="hero-btn hero-btn-light"
+              onClick={() => navigate("/Prayerrequest")}
+            >
+              <FaPray />
+              Prayer Request
+            </button>
+          </div>
 
-        <button
-          className="btn btn-light btn-lg rounded-pill px-4"
-          onClick={() => navigate("/Prayerrequest")}
-        >
-          <FaPray className="me-2" />
-          Prayer Request
-        </button>
+        </div>
+      </section>
 
-      </div>
+      {/* DAILY DEVOTIONAL */}
+      {todaysVerse && (
+        <section className="devotional-section">
 
-    </div>
+          <div className="devotional-card">
 
-    {/* ================= DAILY DEVOTIONAL ================= */}
+            <div className="devotional-heading">
+              <p className="section-eyebrow">
+                DAILY DEVOTIONAL
+              </p>
 
-    <div className="row justify-content-center mb-5">
+              <h2>{todaysVerse.reference}</h2>
 
-      <div className="col-lg-12">
-
-        <div
-          className=" shadow-lg"
-          style={{
-            background: "rgba(255,255,255,0.15)",
-            backdropFilter: "blur(18px)",
-            borderRadius: "25px",
-            border: "1px solid rgba(255,255,255,0.2)",
-          }}
-        >
-
-          <div className="card-body p-5 text-white">
-
-            <div className="text-center">
-
-              <span className="badge bg-warning text-dark px-3 py-2 mb-3">
-                📖 Daily Devotional
-              </span>
-
-              <h3 className="fw-bold">
-                {todaysVerse.reference}
-              </h3>
-
-              <p
-                className="fst-italic mt-4"
-                style={{
-                  lineHeight: "1.9",
-                  fontSize: "1.1rem",
-                }}
-              >
+              <p className="devotional-verse">
                 "{todaysVerse.verse}"
               </p>
+            </div>
+
+            <div className="devotional-details">
+
+              <div className="devotional-detail">
+                <h3>Today's Reflection</h3>
+                <p>{todaysVerse.reflection}</p>
+              </div>
+
+              <div className="devotional-detail">
+                <h3>Today's Challenge</h3>
+                <p>{todaysVerse.challenge}</p>
+              </div>
 
             </div>
 
-            <div
-              className="mt-4 p-4 rounded"
-              style={{
-                background: "rgba(255,255,255,0.08)",
-              }}
-            >
-              <h5 className="text-warning">
-                🌱 Today's Reflection
-              </h5>
-
-              <p className="mb-0">
-                {todaysVerse.reflection}
-              </p>
-
-            </div>
-             <div
-              className="mt-4 p-4 rounded"
-              style={{
-                background: "rgba(255,255,255,0.08)",
-              }}
-            >
-              <h5 className="text-warning">
-                🏋️ Today's challenge
-              </h5>
-
-              <p className="mb-0">
-                {todaysVerse.challenge}
-              </p>
-
-            </div>
-
-      
-
-            <hr className="my-5 text-white" />
-
-            <div className="text-center">
-
-              <h5 className="text-warning">
-                📅 Next Live Service
-              </h5>
-
-              <p className="mb-0">
-                <strong>Sunday Worship</strong>
-                <br />
-                Every Sunday
-                <br />
-                9:00 AM
-              </p>
-
+            <div className="live-service">
+              <div>
+                <h3>Next Live Service</h3>
+                <p>Sunday Worship</p>
+                <span>Every Sunday at 9:00 AM</span>
+              </div>
             </div>
 
           </div>
 
+        </section>
+      )}
+
+      {/* QUICK NAVIGATION */}
+      <section className="quick-links-section">
+
+        <div className="quick-links-grid">
+          {quickLinks.map((item) => (
+            <button
+              key={item.title}
+              className={`quick-link ${
+                item.title === "Donate" ? "donate-link" : ""
+              }`}
+              onClick={() => navigate(item.path)}
+            >
+              <span className="quick-link-icon">
+                {item.icon}
+              </span>
+
+              <span>{item.title}</span>
+            </button>
+          ))}
         </div>
 
-      </div>
+      </section>
 
-    </div>
-
-    {/* ================= QUICK NAVIGATION ================= */}
-
-    <div className="row text-center g-4 pb-4">
-
-      <div className="col-lg-2 col-md-4 col-6">
-        <button
-          className="btn btn-light w-100 p-4 shadow rounded-4"
-          onClick={() => navigate("/radio")}
-        >
-          <FaBroadcastTower size={30} />
-          <h6 className="mt-3">Radio</h6>
-        </button>
-      </div>
-
-      <div className="col-lg-2 col-md-4 col-6">
-        <button
-          className="btn btn-light w-100 p-4 shadow rounded-4"
-          onClick={() => navigate("/bible")}
-        >
-          <FaBible size={30} />
-          <h6 className="mt-3">Bible</h6>
-        </button>
-      </div>
-
-      <div className="col-lg-2 col-md-4 col-6">
-        <button
-          className="btn btn-light w-100 p-4 shadow rounded-4"
-          onClick={() => navigate("/sermon")}
-        >
-          🎙
-          <h6 className="mt-3">Sermons</h6>
-        </button>
-      </div>
-
-      <div className="col-lg-2 col-md-4 col-6">
-        <button
-          className="btn btn-light w-100 p-4 shadow rounded-4"
-          onClick={() => navigate("/Programs")}
-        >
-          <FaCalendarAlt size={30} />
-          <h6 className="mt-3">Programs</h6>
-        </button>
-      </div>
-
-      <div className="col-lg-2 col-md-4 col-6">
-        <button
-          className="btn btn-light w-100 p-4 shadow rounded-4"
-          onClick={() => navigate("/Prayerrequest")}
-        >
-          <FaPray size={30} />
-          <h6 className="mt-3">Prayer Request</h6>
-        </button>
-      </div>
-
-      <div className="col-lg-2 col-md-4 col-6">
-        <button
-          className="btn btn-warning w-100 p-4 shadow rounded-4"
-          onClick={() => navigate("/donate")}
-        >
-          <FaHeart size={30} />
-          <h6 className="mt-3">Donate</h6>
-        </button>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-);
+    </main>
+  );
 };
 
 export default Hero;

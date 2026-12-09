@@ -42,7 +42,7 @@ const Donation = () => {
 
   
 
-            alert("❤️ Thank you for supporting Rev. Isaiah Kinyanjui Ministries. May God richly bless you!");
+            alert("Thank you for supporting Rev. Isaiah Kinyanjui Ministries. May God richly bless you!");
 
             setFormData({
                 donor_name: "",
@@ -88,7 +88,7 @@ const Donation = () => {
                 <div className="donation-hero">
 
                     <h5 className="station-name">
-                        📻 Rev. Isaiah Kinyanjui Ministries
+                        Rev. Isaiah Kinyanjui Ministries
                     </h5>
 
                     <h1>
@@ -180,7 +180,7 @@ const Donation = () => {
 
     <div className="donation-header">
 
-        <h2>❤️ Support the Ministry</h2>
+        <h2>Support the Ministry</h2>
 
         <p>
             Your generosity helps us spread the Gospel,
@@ -191,7 +191,7 @@ const Donation = () => {
 
     <div className="payment-info">
 
-        <h4>📱 M-Pesa Payment Details</h4>
+        <h4>M-Pesa Payment Details</h4>
 
         <p>
             <strong>Send your donation to:</strong>
@@ -319,7 +319,7 @@ const Donation = () => {
 
     <div className="security-note">
 
-        🔒 Your donation information is kept confidential and used only for ministry records.
+        Your donation information is kept confidential and used only for ministry records.
 
     </div>
 
@@ -327,7 +327,7 @@ const Donation = () => {
         type="submit"
         className="donate-btn"
     >
-        ❤️ Submit Donation
+        Submit Donation
     </button>
 
 </form>
@@ -336,7 +336,7 @@ const Donation = () => {
 
                 <div className="thank-you-card">
 
-                    <h2>🙏 Thank You</h2>
+                    <h2>Thank You</h2>
 
                     <p>
 

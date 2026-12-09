@@ -43,7 +43,7 @@ const Radio = () => {
     </span>
 
     <h1 className="display-4 fw-bold">
-      📻 Rev. Isaiah Kinyanjui Radio
+      Rev. Isaiah Kinyanjui Radio
     </h1>
 
     <p className="lead">

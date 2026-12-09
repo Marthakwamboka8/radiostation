@@ -1,0 +1,229 @@
+Folder PATH listing
+Volume serial number is 2880-39C8
+C:.
+|   .env
+|   .gitignore
+|   package-lock.json
+|   package.json
+|   README.md
+|   structure.txt
+|   
++---middleware
+|       requireAdmin.js
+|       
++---public
+|   |   favicon.ico
+|   |   index.html
+|   |   logo192.png
+|   |   logo512.png
+|   |   manifest.json
+|   |   robots.txt
+|   |   
+|   \---images
+|           1.webp
+|           10.avif
+|           11.avif
+|           12.avif
+|           13.avif
+|           14.avif
+|           15.avif
+|           16.avif
+|           17.avif
+|           18.avif
+|           19.avif
+|           2.webp
+|           20.avif
+|           3.webp
+|           4.avif
+|           5.avif
+|           6.avif
+|           7.avif
+|           8.avif
+|           9.avif
+|           bible.avif
+|           bible.webp
+|           bible2.avif
+|           ca.avif
+|           carousel.avif
+|           carousel1.avif
+|           carousel2.avif
+|           carousel3.avif
+|           carousel4.webp
+|           cross.avif
+|           flower.png
+|           help.avif
+|           photo-1490750967868-88aa4486c946.avif
+|           photo-1496857239036-1fb137683000.avif
+|           photo-1508583732154-e9ff899f8534.avif
+|           photo-1519387310011-ce0c0fbc6ab2.avif
+|           photo-1530236151267-67d11db700e3.avif
+|           photo-1558861122-40aa75d3a841.avif
+|           photo-1559407848-bc459cb7dbba.avif
+|           photo-1564046710162-5959a502ffe6.avif
+|           photo-1565695951564-007d8f297e48.avif
+|           photo-1579208575657-c595a05383b7.avif
+|           photo-1607194467295-8ca6d873e5fb.avif
+|           photo-1619707046314-e76ae25d5ab3.avif
+|           photo-1619954428481-32c125ae19f8.avif
+|           premium_photo-1668540335595-68ea789d4ee2.avif
+|           premium_photo-1678116565548-2e1b7734588b.avif
+|           tree.avif
+|           
++---server
+|   |   .env
+|   |   hashPassword.js
+|   |   package-lock.json
+|   |   package.json
+|   |   server.js
+|   |   testAdminPasssword.js
+|   |   testAdminPassword.js
+|   |   
+|   +---config
+|   |       cloudinary.js
+|   |       db.js
+|   |       
+|   +---routes
+|   |       admin.js
+|   |       auth.backup.js
+|   |       auth.js
+|   |       donation.js
+|   |       prayerrequest.js
+|   |       program.js
+|   |       radio.js
+|   |       reading.js
+|   |       sermons.js
+|   |       
+|   \---uploads
+|           radio
+|           
++---src
+|   |   App.css
+|   |   App.js
+|   |   App.test.js
+|   |   index.css
+|   |   index.js
+|   |   logo.svg
+|   |   reportWebVitals.js
+|   |   setupTests.js
+|   |   
+|   +---components
+|   |       AdminDashboard.jsx
+|   |       AdminDonation.jsx
+|   |       AdminLogin.jsx
+|   |       AdminNavbar.jsx
+|   |       AdminPrayerRequests.jsx
+|   |       AdminPrograms.jsx
+|   |       AdminRadio.jsx
+|   |       AdminSermons.jsx
+|   |       Bible.css
+|   |       Bible.jsx
+|   |       BibleBooks.jsx
+|   |       BibleReader.jsx
+|   |       Bookmarks.jsx
+|   |       ChapterList.jsx
+|   |       Dailyverse.jsx
+|   |       Donate.jsx
+|   |       Footer.jsx
+|   |       Hero.css
+|   |       Hero.jsx
+|   |       Home.jsx
+|   |       Navbar.css
+|   |       Navbar.jsx
+|   |       Prayerrequest.jsx
+|   |       Profile.jsx
+|   |       Programs.jsx
+|   |       Radio.jsx
+|   |       SearchBar.js
+|   |       SearchBible.jsx
+|   |       SearchResults.js
+|   |       Sermon.jsx
+|   |       Signup.css
+|   |       Signup.jsx
+|   |       UserSignin.jsx
+|   |       VerseList.jsx
+|   |       
+|   +---context
+|   |       BibleContext.js
+|   |       
+|   \---data
+|       |   AdminPrograms.css
+|       |   bible.js
+|       |   bibleLoader.js
+|       |   books.js
+|       |   dailyVerses.js
+|       |   Donate.css
+|       |   
+|       \---Bible
+|               1Chronicles.json
+|               1Corinthians.json
+|               1John.json
+|               1Kings.json
+|               1Peter.json
+|               1Samuel.json
+|               1Thessalonians.json
+|               1Timothy.json
+|               2Chronicles.json
+|               2Corinthians.json
+|               2John.json
+|               2Kings.json
+|               2Peter.json
+|               2Samuel.json
+|               2Thessalonians.json
+|               2Timothy.json
+|               3John.json
+|               Acts.json
+|               Amos.json
+|               Books.json
+|               Colossians.json
+|               Daniel.json
+|               Deuteronomy.json
+|               Ecclesiastes.json
+|               Ephesians.json
+|               Esther.json
+|               Exodus.json
+|               Ezekiel.json
+|               Ezra.json
+|               Galatians.json
+|               Genesis.json
+|               Habakkuk.json
+|               Haggai.json
+|               Hebrews.json
+|               Hosea.json
+|               Isaiah.json
+|               James.json
+|               Jeremiah.json
+|               Job.json
+|               Joel.json
+|               John.json
+|               Jonah.json
+|               Joshua.json
+|               Jude.json
+|               Judges.json
+|               Lamentations.json
+|               Leviticus.json
+|               LICENSE
+|               Luke.json
+|               Malachi.json
+|               Mark.json
+|               Matthew.json
+|               Micah.json
+|               Nahum.json
+|               Nehemiah.json
+|               Numbers.json
+|               Obadiah.json
+|               Philemon.json
+|               Philippians.json
+|               Proverbs.json
+|               Psalms.json
+|               README.md
+|               Revelation.json
+|               Romans.json
+|               Ruth.json
+|               SongofSolomon.json
+|               Titus.json
+|               Zechariah.json
+|               Zephaniah.json
+|               
+\---utils
+        adminToken.js
+        

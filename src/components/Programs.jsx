@@ -88,17 +88,17 @@ const Programs = () => {
                                     <hr />
 
                                     <p>
-                                        <strong>📅 Day:</strong>{" "}
+                                        <strong>Day:</strong>{" "}
                                         {program.day}
                                     </p>
 
                                     <p>
-                                        <strong>🕒 Time:</strong>{" "}
+                                        <strong>Time:</strong>{" "}
                                         {program.start_time} - {program.end_time}
                                     </p>
 
                                     <p>
-                                        <strong>📍 Location:</strong>{" "}
+                                        <strong>Location:</strong>{" "}
                                         {program.location}
                                     </p>
 

@@ -1,9 +1,10 @@
 const express = require("express");
 const router = express.Router();
 const db = require("../config/db");
+const requireAdmin = require("../middleware/requireAdmin");
 
 // ==========================================
-// GET ALL SERMONS
+// GET ALL SERMONS (public)
 // ==========================================
 router.get("/", (req, res) => {
   const sql = `
@@ -23,7 +24,7 @@ router.get("/", (req, res) => {
 });
 
 // ==========================================
-// GET SINGLE SERMON
+// GET SINGLE SERMON (public)
 // ==========================================
 router.get("/:id", (req, res) => {
   db.query(
@@ -45,9 +46,9 @@ router.get("/:id", (req, res) => {
 });
 
 // ==========================================
-// ADD SERMON
+// ADD SERMON (admin only)
 // ==========================================
-router.post("/", (req, res) => {
+router.post("/", requireAdmin, (req, res) => {
   const { title, preacher, scripture, summary, sermon_date } = req.body;
 
   if (!title || !scripture || !summary) {
@@ -75,7 +76,7 @@ router.post("/", (req, res) => {
       if (err) {
         console.error("SERMON MYSQL ERROR:", err);
         return res.status(500).json({
-          message: err.sqlMessage,
+          message: "Failed to publish sermon.",
         });
       }
 
@@ -88,9 +89,9 @@ router.post("/", (req, res) => {
 });
 
 // ==========================================
-// DELETE SERMON
+// DELETE SERMON (admin only)
 // ==========================================
-router.delete("/:id", (req, res) => {
+router.delete("/:id", requireAdmin, (req, res) => {
   db.query(
     "DELETE FROM sermons WHERE id = ?",
     [req.params.id],

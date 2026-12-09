@@ -6,7 +6,6 @@ const sermonRoutes = require("./routes/sermons");
 
 const donationRoutes = require("./routes/donation");
 const prayerRoutes = require("./routes/prayerrequest");
-const adminRoutes = require("./routes/admin");
 const programRoutes = require("./routes/program");
 const authRoutes = require("./routes/auth");
 const readingRoutes = require("./routes/reading");
@@ -18,7 +17,6 @@ app.use(cors());
 app.use(express.json());
 app.use("/uploads", express.static("uploads"));
 
-app.use("/api/admin", adminRoutes);
 app.use("/api", authRoutes);
 app.use("/api", readingRoutes);
 app.use("/api/radio", radioRoutes);
@@ -38,11 +36,10 @@ app.use((err, req, res, next) => {
   console.error("SERVER ERROR:", err);
 
   res.status(500).json({
-    message: err.message,
-    stack: err.stack,
+    message: "Something went wrong on the server.",
   });
 });
 
 app.listen(PORT, () => {
     console.log(`🚀 Server running on port ${PORT}`);
-}); 
+});

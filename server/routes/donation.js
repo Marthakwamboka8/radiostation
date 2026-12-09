@@ -1,9 +1,10 @@
 const express = require("express");
 const router = express.Router();
 const db = require("../config/db");
+const requireAdmin = require("../middleware/requireAdmin");
 
 // ==============================
-// Submit Donation
+// Submit Donation (public)
 // ==============================
 
 router.post("/", (req, res) => {
@@ -60,10 +61,10 @@ router.post("/", (req, res) => {
 });
 
 // ==============================
-// Get All Donations
+// Get All Donations (admin only)
 // ==============================
 
-router.get("/", (req, res) => {
+router.get("/", requireAdmin, (req, res) => {
 
     const sql = `
         SELECT *
@@ -88,10 +89,10 @@ router.get("/", (req, res) => {
 });
 
 // ==============================
-// Verify Donation
+// Verify Donation (admin only)
 // ==============================
 
-router.put("/:id", (req, res) => {
+router.put("/:id", requireAdmin, (req, res) => {
 
     const { id } = req.params;
 
@@ -124,10 +125,10 @@ router.put("/:id", (req, res) => {
 });
 
 // ==============================
-// Delete Donation
+// Delete Donation (admin only)
 // ==============================
 
-router.delete("/:id", (req, res) => {
+router.delete("/:id", requireAdmin, (req, res) => {
 
     const { id } = req.params;
 
